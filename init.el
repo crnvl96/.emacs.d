@@ -20,6 +20,8 @@
 (require 'history)
 (require 'defaults)
 (require 'auto-save)
+(require 'completion)
+(require 'undo)
 (require 'ui)
 
 (use-package which-key
