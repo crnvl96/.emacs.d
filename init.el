@@ -19,6 +19,7 @@
 (require 'path)
 (require 'history)
 (require 'defaults)
+(require 'auto-save)
 (require 'ui)
 
 (use-package which-key
@@ -53,14 +54,6 @@
     ;; translate the chord event to a real C-x so mode-local C-x bindings work.
     (key-chord-define-global chord 'Control-X-prefix)
     (key-chord-define key-translation-map chord (kbd "C-x"))))
-
-;; Keep recovery files out of project directories without disabling them.
-(let ((recovery-dir (locate-user-emacs-file "recovery/")))
-  (make-directory recovery-dir t)
-  (setq backup-directory-alist (list (cons "." recovery-dir)))
-  ;; Append so Emacs keeps its existing rules for remote files.
-  (add-to-list 'auto-save-file-name-transforms
-               (list ".*" recovery-dir 'sha256) 'append))
 
 ;; Keep settings written by Customize out of this hand-edited file.
 (setq custom-file (locate-user-emacs-file "custom.el"))
