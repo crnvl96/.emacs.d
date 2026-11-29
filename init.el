@@ -1,19 +1,10 @@
 ;;; init.el --- Minimal Emacs defaults -*- lexical-binding: t; -*-
 
-(setq inhibit-startup-screen t
-      ring-bell-function #'ignore)
-(setq-default indent-tabs-mode nil)
-
-(column-number-mode 1)
-(delete-selection-mode 1)
-(global-auto-revert-mode 1)
-(savehist-mode 1)
-(save-place-mode 1)
-
-;; Typography: Berkeley Mono for code, Berkeley Mono Variable for prose.
-(set-face-attribute 'default nil :family "Berkeley Mono" :height 160)
-(set-face-attribute 'fixed-pitch nil :family "Berkeley Mono" :height 160)
-(set-face-attribute 'variable-pitch nil :family "Berkeley Mono Variable" :height 160)
+;; Hand-edited modules live in modules/; state lives in var/.
+;; user-init-file is used because `user-emacs-directory' points at var/.
+(add-to-list 'load-path
+             (expand-file-name "modules" (file-name-directory user-init-file)))
+(require 'ui)
 
 ;; Package archives and built-in use-package.
 (require 'package)
