@@ -17,6 +17,7 @@
 (add-to-list 'load-path
              (expand-file-name "modules" (file-name-directory user-init-file)))
 (require 'path)
+(require 'history)
 (require 'defaults)
 (require 'ui)
 
