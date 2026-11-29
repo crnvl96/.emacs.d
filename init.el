@@ -1,10 +1,36 @@
 ;;; init.el --- Minimal Emacs defaults -*- lexical-binding: t; -*-
 
+;;; Modules
 ;; Hand-edited modules live in modules/; state lives in var/.
-;; user-init-file is used because `user-emacs-directory' points at var/.
-(add-to-list 'load-path
-             (expand-file-name "modules" (file-name-directory user-init-file)))
-(require 'ui)
+;; Conventions: one feature per file, `modules/<name>.el' provides the
+;; feature `<name>'; add the name to `my/modules' below to load it.
+;; `user-init-file' is used because `user-emacs-directory' points at var/.
+(defconst my/modules-directory
+  (expand-file-name "modules" (file-name-directory user-init-file))
+  "Directory of hand-edited modules loaded by init.el.")
+
+(add-to-list 'load-path my/modules-directory)
+
+(defun my/new-module (name)
+  "Create `modules/NAME.el' with standard boilerplate.
+Then add the feature NAME to `my/modules' to load it."
+  (interactive "sModule name: ")
+  (unless (string-match-p "\\`[a-z][a-z0-9-]*\\'" name)
+    (user-error "Module name must match [a-z][a-z0-9-]*: %s" name))
+  (let ((file (expand-file-name (concat name ".el") my/modules-directory)))
+    (when (file-exists-p file)
+      (user-error "Already exists: %s" file))
+    (with-temp-file file
+      (insert (format ";;; %s.el --- TODO: summary -*- lexical-binding: t; -*-\n\n" name)
+              (format "(provide '%s)\n;;; %s.el ends here\n" name name)))
+    (message "Created %s -- add '%s' to my/modules in init.el" file name)))
+
+(defconst my/modules '(ui)
+  "Modules to load at startup, in order. Each is a feature provided by
+modules/<name>.el; see `my/modules-directory'.")
+
+(dolist (module my/modules)
+  (require module))
 
 ;; Package archives and built-in use-package.
 (require 'package)
