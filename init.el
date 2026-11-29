@@ -4,6 +4,7 @@
 ;; user-init-file is used because `user-emacs-directory' points at var/.
 (add-to-list 'load-path
              (expand-file-name "modules" (file-name-directory user-init-file)))
+(require 'defaults)
 (require 'ui)
 
 ;; Package archives and built-in use-package.
