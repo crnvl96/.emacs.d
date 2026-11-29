@@ -1,12 +1,5 @@
 ;;; init.el --- Minimal Emacs defaults -*- lexical-binding: t; -*-
 
-;; Hand-edited modules live in modules/; state lives in var/.
-;; user-init-file is used because `user-emacs-directory' points at var/.
-(add-to-list 'load-path
-             (expand-file-name "modules" (file-name-directory user-init-file)))
-(require 'defaults)
-(require 'ui)
-
 ;; Package archives and built-in use-package.
 (require 'package)
 (add-to-list 'package-archives '("melpa" . "https://melpa.org/packages/") t)
@@ -17,6 +10,15 @@
 
 (require 'use-package)
 (setq use-package-always-ensure t)
+
+;; Hand-edited modules live in modules/; state lives in var/.
+;; Loaded after the package bootstrap so modules may use use-package.
+;; user-init-file is used because `user-emacs-directory' points at var/.
+(add-to-list 'load-path
+             (expand-file-name "modules" (file-name-directory user-init-file)))
+(require 'path)
+(require 'defaults)
+(require 'ui)
 
 (use-package which-key
   :ensure nil
