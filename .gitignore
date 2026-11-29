@@ -1,11 +1,2 @@
-# Downloaded packages, not source. Emacs reinstalls them.
-elpa/
-# Native compilation cache.
-eln-cache/
-# Emacs-managed state, local to this machine.
-auto-save-list/
-recovery/
-history
-places.eld
-# Written by Customize, hand-edited files stay in init.el.
-custom.el
+# All Emacs-generated state lives in var/ (see early-init.el).
+/var/
