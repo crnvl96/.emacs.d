@@ -24,6 +24,7 @@
 (require 'undo)
 (require 'markdown)
 (require 'formatting)
+(require 'goto-definition)
 (require 'ui)
 
 (use-package which-key
