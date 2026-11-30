@@ -1,0 +1,64 @@
+;;; path.el --- Import PATH from the login shell (macOS) -*- lexical-binding: t; -*-
+
+;; macOS GUI/daemon Emacs is launched by launchd with a minimal environment,
+;; not the PATH assembled by the shell (mise shims, Homebrew/cargo paths from
+;; ~/.zprofile and ~/.zshrc).  This imports the variables in
+;; `my/path-variables' from the user's interactive login shell and installs
+;; them into `process-environment' and (for PATH) `exec-path', so Emacs and
+;; its subprocesses find the same executables the shell does.
+;;
+;; Deliberately minimal: a cut-down exec-path-from-shell containing only
+;; what this config needs.  It runs only on macOS; on Linux the environment
+;; comes from however Emacs was launched, so nothing here executes.
+;; Assumes a POSIX-ish shell invoked as `SHELL -l -i -c ...' (zsh, bash).
+
+(defconst my/path-variables '("PATH" "TMPDIR" "SSH_AUTH_SOCK" "LANG" "LC_CTYPE")
+  "Variables to import from the login shell on macOS.
+PATH is the essential one; the rest match what this config previously
+imported.  Trim to '(\"PATH\") if you only want the executable search path.")
+
+(when (eq system-type 'darwin)
+  (let* ((shell (or (getenv "SHELL") "/bin/zsh"))
+         (marker "__EMACS_PATH_IMPORT__")
+         (format-string
+          (concat marker "\\000"
+                  (mapconcat (lambda (_) "%s\\000") my/path-variables "")
+                  marker))
+         (command
+          (concat "printf '" format-string "' "
+                  (mapconcat (lambda (v) (format "\"${%s}\"" v))
+                             my/path-variables " ")))
+         (raw (with-temp-buffer
+                ;; Insert the command's raw output (NUL bytes included), so
+                ;; parsing does not depend on where shell chatter goes.
+                (let ((code (call-process shell nil t nil "-l" "-i" "-c" command)))
+                  (when (zerop code)
+                    (buffer-string)))))
+         (start (and raw (string-match (regexp-quote marker) raw)))
+         (payload-start (and start (+ start (length marker))))
+         (payload-end (and payload-start
+                           (string-match (regexp-quote marker) raw payload-start))))
+    (cond
+     ((not raw)
+      (message "path.el: shell %s exited non-zero; environment not imported" shell))
+     ((not (and payload-start payload-end))
+      (message "path.el: could not find markers in shell output; environment not imported"))
+     (t
+      ;; The payload is NUL-separated values wrapped in NULs: "\0v1\0v2\0...".
+      ;; Drop the leading/trailing empty strings; interior empties stay for
+      ;; alignment with `my/path-variables'.
+      (let ((values (cdr (butlast
+                          (split-string (substring raw payload-start payload-end)
+                                        "\000"))))
+            (names (copy-sequence my/path-variables)))
+        (while (and names values)
+          (let ((name (pop names))
+                (value (pop values)))
+            (unless (string-empty-p value)
+              (setenv name value)
+              (when (string= name "PATH")
+                (setq exec-path (append (split-string value path-separator t)
+                                        (list exec-directory))))))))))))
+
+(provide 'path)
+;;; path.el ends here

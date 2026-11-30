@@ -57,7 +57,7 @@
 (setq default-frame-alist
       (append '((width . 120)
                 (height . 40)
-                (font . "Berkeley Mono-20"))
+                (font . "Berkeley Mono-16"))
               default-frame-alist))
 
 ;;; early-init.el ends here
