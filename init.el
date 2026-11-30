@@ -1,5 +1,11 @@
 ;;; init.el --- Minimal Emacs defaults -*- lexical-binding: t; -*-
 
+;; `package-enable-at-startup' is nil (see early-init.el), so activation
+;; must happen here instead — otherwise installed packages are not on the
+;; load-path on any launch after the first one (the first launch only
+;; succeeds because `use-package' installs, and installs activate).
+(package-initialize)
+
 (require 'use-package)
 
 (setq use-package-always-ensure t)
@@ -21,11 +27,24 @@
              (setq modus-themes-italic-constructs t)
              (modus-themes-load-theme 'ef-dark))
 
+;; NOTE: var/elpa/exec-path-from-shell-2.2 was patched locally to use
+;; `gensym' instead of the obsolete `cl-gensym' (Emacs 31.1 native-comp
+;; warnings). Upstream fixed this in 2026-04 (commit d0fa1f0, "Fixes #129")
+;; but has not released a new version yet; the next package upgrade will
+;; carry the fix and this patch can be forgotten. If var/elpa is wiped and
+;; reinstalled from ELPA, the obsolete-function warnings will reappear
+;; until exec-path-from-shell > 2.2 is released.
 (use-package exec-path-from-shell
              :if (or (display-graphic-p) (daemonp))
              :demand t
              :functions exec-path-from-shell-initialize
              :config
+             ;; Capture the environment from a login (non-interactive)
+             ;; shell only: `.zshrc' here exports no variables that this
+             ;; package imports (PATH comes from `.zshenv'/`.zprofile'),
+             ;; and the interactive shell costs ~10x more. If you ever
+             ;; export PATH etc. from `.zshrc', remove this line again.
+             (setq exec-path-from-shell-arguments '("-l"))
              (dolist (var '("TMPDIR"
                             "SSH_AUTH_SOCK" "SSH_AGENT_PID"
                             "GPG_AGENT_INFO"
