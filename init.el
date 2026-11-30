@@ -32,6 +32,7 @@
 (require 'avy-config)
 (require 'server-config)
 (require 'ghostel-config)
+(require 'ef-themes-config)
 (require 'ui)
 
 (use-package which-key
