@@ -23,6 +23,7 @@
 (require 'completion)
 (require 'undo)
 (require 'markdown)
+(require 'formatting)
 (require 'ui)
 
 (use-package which-key
