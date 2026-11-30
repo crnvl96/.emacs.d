@@ -27,16 +27,18 @@
              (setq modus-themes-italic-constructs t)
              (modus-themes-load-theme 'ef-dark))
 
-;; NOTE: var/elpa/exec-path-from-shell-2.2 was patched locally to use
-;; `gensym' instead of the obsolete `cl-gensym' (Emacs 31.1 native-comp
-;; warnings). Upstream fixed this in 2026-04 (commit d0fa1f0, "Fixes #129")
-;; but has not released a new version yet; the next package upgrade will
-;; carry the fix and this patch can be forgotten. If var/elpa is wiped and
-;; reinstalled from ELPA, the obsolete-function warnings will reappear
-;; until exec-path-from-shell > 2.2 is released.
+;; Installed from upstream (https://github.com/purcell/exec-path-from-shell)
+;; rather than nongnu ELPA, which still only publishes 2.2 (which triggers
+;; Emacs 31.1 native-comp obsolete-function warnings for cl-gensym).
+;; `:rev' is pinned to the 2.3 tag rather than `:last-release', because
+;; package-vc determines releases from the "Package-Version:" header, which
+;; still reads 2.2 at the 2.3 tag. `:vc' implies its own install, so the
+;; archive fallback in `use-package-always-ensure' is automatically skipped.
 (use-package exec-path-from-shell
              :if (or (display-graphic-p) (daemonp))
              :demand t
+             :vc (:url "https://github.com/purcell/exec-path-from-shell"
+                       :rev "2.3")
              :functions exec-path-from-shell-initialize
              :config
              ;; Capture the environment from a login (non-interactive)
