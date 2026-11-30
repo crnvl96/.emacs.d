@@ -23,19 +23,16 @@
 (set-face-attribute 'fixed-pitch nil :family "Berkeley Mono" :height 160)
 (set-face-attribute 'variable-pitch nil :family "Berkeley Mono Variable" :height 160)
 
-(use-package ef-themes
-  :demand t
-  :config
-  (ef-themes-take-over-modus-themes-mode 1)
-  (setq modus-themes-mixed-fonts t)
-  (setq modus-themes-italic-constructs t)
-  (modus-themes-load-theme 'ef-dark))
-
-;; Import PATH (and a few env vars) from the login shell on macOS; a no-op
-;; elsewhere.  Replaces exec-path-from-shell (see modules/path.el).
+;; Local modules live in `modules/' and are loaded with `require'.
 (add-to-list 'load-path (expand-file-name
                          "modules"
                          (file-name-directory (or load-file-name user-init-file))))
+
+;; Theme: ef-themes on top of modus-themes (see modules/theme.el).
+(require 'theme)
+
+;; Import PATH (and a few env vars) from the login shell on macOS; a no-op
+;; elsewhere.  Replaces exec-path-from-shell (see modules/path.el).
 (require 'path)
 
 (use-package recentf
