@@ -1,2 +1,7 @@
 # All Emacs-generated state lives in var/ (see early-init.el).
 /var/
+
+# Stale generated state at the repo root (predates the var/ redirect).
+/elpa/
+/history
+/recentf.eld
