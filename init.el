@@ -65,10 +65,8 @@
   (:map markdown-mode-map
         ("C-c C-e" . markdown-do)))
 
-(use-package apheleia
-  :commands (apheleia-mode
-             apheleia-global-mode)
-  :hook ((prog-mode . apheleia-mode)))
+;; Automatic formatting: apheleia (see modules/formatter.el).
+(require 'formatter)
 
 ;; LSP: eglot and dumb-jump (see modules/lsp-features.el).
 (require 'lsp-features)
