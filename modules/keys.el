@@ -67,8 +67,7 @@ passed through to `kill-line'."
   :custom
   (which-key-idle-delay 0.5)
   :config
-  (which-key-mode 1)
-  (which-key-add-key-based-replacements "C-c l" "eglot"))
+  (which-key-mode 1))
 
 (provide 'keys)
 ;;; keys.el ends here
