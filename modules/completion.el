@@ -9,13 +9,10 @@
   :init
   ;; Disable Ispell completion function. As an alternative try `cape-dict'.
   (setq text-mode-ispell-word-completion nil)
-
   ;; Hide commands in M-x which do not apply to the current mode.
   (setq read-extended-command-predicate #'command-completion-default-include-p)
-
   ;; Enable completion by pressing TAB.
   (setq tab-always-indent 'complete)
-
   (global-corfu-mode 1))
 
 ;; Cape (Completion At Point Extensions) extends completion-at-point with
@@ -26,9 +23,7 @@
   :init
   ;; Add to the global default value of `completion-at-point-functions'
   ;; which is used by `completion-at-point'.
-  (add-hook 'completion-at-point-functions #'cape-dabbrev)
-  (add-hook 'completion-at-point-functions #'cape-file)
-  (add-hook 'completion-at-point-functions #'cape-elisp-block))
+  (add-hook 'completion-at-point-functions #'cape-file))
 
 ;; Vertico provides a vertical completion interface for the minibuffer.
 (use-package vertico
@@ -129,17 +124,14 @@
          :map minibuffer-local-map
          ("M-s" . consult-history)                 ;; orig. next-matching-history-element
          ("M-r" . consult-history))                ;; orig. previous-matching-history-element
-
   :init
   ;; Tweak the register preview for `consult-register-load',
   ;; `consult-register-store' and the built-in commands.
   (advice-add #'register-preview :override #'consult-register-window)
   (setq register-preview-delay 0.5)
-
   ;; Use Consult to select xref locations with preview
   (setq xref-show-xrefs-function #'consult-xref
         xref-show-definitions-function #'consult-xref)
-
   :config
   ;; Preview with a small debounce; disable per-command if it feels laggy.
   (consult-customize
@@ -149,10 +141,8 @@
    consult-source-bookmark consult-source-file-register
    consult-source-recent-file consult-source-project-recent-file
    :preview-key '(:debounce 0.4 any))
-
   ;; Narrow the completion list with "<" (or switch to "C-+" if preferred).
   (setq consult-narrow-key "<")
-
   ;; Async search feel (see jamescherti.com/emacs-consult-speed-async-searche-grep-ripgrep-fd-find):
   ;; lower debounce/throttle/refresh for snappier results at the cost of
   ;; more background processes and UI redraws. Not enabled by default: this
