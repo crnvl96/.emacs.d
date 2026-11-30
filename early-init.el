@@ -37,6 +37,18 @@
                                ("melpa"  . 70)
                                ("melpa-stable" . 50)))
 
+;; On macOS, make the physical Command key produce Control events, so
+;; standard Emacs bindings are triggered with Cmd instead of Ctrl:
+;;   C-x -> Cmd-x, C-c -> Cmd-c, C-f -> Cmd-f, C-x C-f -> Cmd-x Cmd-f, ...
+;; The physical Control key keeps producing Control as well; set
+;; `mac-control-modifier' (or `ns-control-modifier') to something else
+;; (e.g. 'super) if you want to disable it. `mac-command-modifier' and
+;; `ns-command-modifier' are aliases; set both for port compatibility.
+;; Option stays Meta. Terminal Emacs never sees Cmd, so this is a no-op there.
+(when (eq system-type 'darwin)
+  (setq mac-command-modifier 'control
+        ns-command-modifier 'control))
+
 (when (fboundp 'tool-bar-mode)
   (tool-bar-mode -1))
 (when (fboundp 'scroll-bar-mode)
