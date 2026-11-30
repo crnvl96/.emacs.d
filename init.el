@@ -28,6 +28,7 @@
 (require 'org-config)
 (require 'eglot-config)
 (require 'buffers)
+(require 'helpful-config)
 (require 'ui)
 
 (use-package which-key
