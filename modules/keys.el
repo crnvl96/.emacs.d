@@ -30,6 +30,20 @@
   (global-set-key (kbd "C-]") #'forward-paragraph)
   (global-set-key (kbd "C-[") #'backward-paragraph))
 
+;; C-v and M-v: scroll half a screen instead of a full screen.
+(defun scroll-up-half-screen ()
+  "Scroll up (toward the end of the buffer) by half the window height."
+  (interactive)
+  (scroll-up-command (/ (window-body-height) 2)))
+
+(defun scroll-down-half-screen ()
+  "Scroll down (toward the beginning of the buffer) by half the window height."
+  (interactive)
+  (scroll-down-command (/ (window-body-height) 2)))
+
+(global-set-key (kbd "C-v") #'scroll-up-half-screen)
+(global-set-key (kbd "M-v") #'scroll-down-half-screen)
+
 ;; which-key: pop up the possible key completions after a prefix key.
 (use-package which-key
   :ensure nil
