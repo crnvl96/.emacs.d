@@ -34,23 +34,7 @@
 (require 'ghostel-config)
 (require 'ef-themes-config)
 (require 'ui)
-
-(use-package which-key
-  :ensure nil
-  :custom
-  (which-key-idle-delay 0.5)
-  :config
-  (which-key-mode 1)
-  (which-key-add-key-based-replacements "C-c l" "eglot"))
-
-(use-package key-chord
-  :config
-  (key-chord-mode 1)
-  (dolist (chord '("jk" "kl" "sd" "df"))
-    ;; Register globally so key-chord-input-method detects the chord, then
-    ;; translate the chord event to a real C-x so mode-local C-x bindings work.
-    (key-chord-define-global chord 'Control-X-prefix)
-    (key-chord-define key-translation-map chord (kbd "C-x"))))
+(require 'keys)
 
 ;; Keep settings written by Customize out of this hand-edited file.
 (setq custom-file (locate-user-emacs-file "custom.el"))
