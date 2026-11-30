@@ -50,6 +50,9 @@
 ;; Search and navigation commands: consult (see modules/finder-config.el).
 (require 'finder-config)
 
+;; Jump navigation: avy (see modules/navigation.el).
+(require 'navigation)
+
 ;; Undo: undo-fu + undo-fu-session (see modules/undo.el).
 (require 'undo)
 
@@ -64,6 +67,9 @@
 
 ;; Org mode (see modules/org-config.el).
 (require 'org-config)
+
+;; Git: magit (see modules/git.el).
+(require 'git)
 
 ;; Better help buffers: helpful (see modules/help-config.el).
 (require 'help-config)
