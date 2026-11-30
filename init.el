@@ -66,6 +66,18 @@
   (setq save-place-limit 400)
   (save-place-mode 1))
 
+;; Native compilation reports only "important" warnings by default;
+;; report every warning (and all errors) from async native compilation
+;; so nothing is silently dropped from *Async-native-compile-log*.
+;; Warnings are not persisted to disk; save the buffer before quitting:
+;;   C-x b *Warnings* RET
+;;   C-x C-w ~/emacs-warnings.log RET
+;; *Warnings* holds only the filtered, user-facing warnings. For the
+;; complete record, save the other two buffers the same way:
+;;   *Async-native-compile-log* - full raw native-compiler output
+;;   *Compile-Log* - byte-compilation warnings (packages)
+(setq native-comp-async-warnings-errors-kind 'all)
+
 (setq-default indent-tabs-mode nil)
 (delete-selection-mode 1)
 
