@@ -306,7 +306,7 @@
 ;; go-to-definition, rename, and formatting. The servers are separate
 ;; executables that must be installed per language (e.g. rust-analyzer,
 ;; gopls, python-lsp-server); without one, `eglot-ensure' in a buffer is a
-;; no-op with a message. Dumb-jump (modules/goto-definition.el) stays the
+;; no-op with a message. Dumb-jump (configured above) stays the
 ;; fallback definition finder when no server is active.
 (use-package eglot
   :ensure nil
