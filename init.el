@@ -29,6 +29,7 @@
 (require 'eglot-config)
 (require 'buffers)
 (require 'helpful-config)
+(require 'avy-config)
 (require 'ui)
 
 (use-package which-key
