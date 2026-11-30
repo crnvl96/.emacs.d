@@ -89,13 +89,109 @@
       auto-revert-avoid-polling nil)
 (global-auto-revert-mode 1)
 
+;; Auto-save protects against data loss in a crash. Use `recover-file' or
+;; `recover-session' to restore unsaved changes. Note: the interval/timeout
+;; values below are Emacs's own defaults, pinned explicitly.
+(setq auto-save-default t
+      ;; Trigger an auto-save after 300 keystrokes.
+      auto-save-interval 300
+      ;; Trigger an auto-save after 30 seconds of idle time.
+      auto-save-timeout 30)
+
+;; Keep recovery files out of project directories without disabling them.
+(let ((recovery-dir (locate-user-emacs-file "recovery/")))
+  (make-directory recovery-dir t)
+  (setq backup-directory-alist (list (cons "." recovery-dir)))
+  ;; Append so Emacs keeps its existing rules for remote files.
+  (add-to-list 'auto-save-file-name-transforms
+               (list ".*" recovery-dir 'sha256) 'append))
+
+;; Corfu enhances in-buffer completion by displaying a compact popup with
+;; candidates. Candidates are inserted with TAB and selected with RET.
+;; Corfu's auto mode is intentionally NOT enabled: continuous polling of
+;; heavy completion-at-point functions on every keystroke adds latency and
+;; is a hazard with untrusted code. Complete explicitly with TAB instead.
+(use-package corfu
+  :init
+  ;; Disable Ispell completion function. As an alternative try `cape-dict'.
+  (setq text-mode-ispell-word-completion nil)
+  ;; Hide commands in M-x which do not apply to the current mode.
+  (setq read-extended-command-predicate #'command-completion-default-include-p)
+  ;; Enable completion by pressing TAB.
+  (setq tab-always-indent 'complete)
+  (global-corfu-mode 1))
+
+;; Cape (Completion At Point Extensions) extends completion-at-point with
+;; extra backends (dabbrev, file names, elisp blocks).
+(use-package cape
+  :commands (cape-dabbrev cape-file cape-elisp-block)
+  :bind ("C-c p" . cape-prefix-map)
+  :init
+  ;; Add to the global default value of `completion-at-point-functions'
+  ;; which is used by `completion-at-point'.
+  (add-hook 'completion-at-point-functions #'cape-file))
+
+;; Vertico provides a vertical completion interface for the minibuffer.
+(use-package vertico
+  :init
+  ;; (setq vertico-scroll-margin 0) ;; Different scroll margin
+  ;; (setq vertico-count 20)       ;; Show more candidates
+  ;; (setq vertico-resize t)       ;; Grow and shrink the minibuffer
+  ;; (setq vertico-cycle t)        ;; Enable cycling for `vertico-next/previous'
+  (vertico-mode 1))
+
+;; Orderless: several space-separated patterns matched in any order.
+(use-package orderless
+  :init
+  (setq completion-styles '(orderless basic))
+  (setq completion-category-overrides '((file (styles partial-completion))))
+  ;; Emacs 31: partial-completion behaves like substring
+  (setq completion-pcm-leading-wildcard t))
+
+;; Marginalia annotates minibuffer candidates with extra information.
+(use-package marginalia
+  :bind (:map minibuffer-local-map
+         ("M-A" . marginalia-cycle))
+  :init
+  ;; Activate in :init so the mode is enabled right away.
+  (marginalia-mode 1))
+
+;; Consult provides commands for efficient searching and navigation.
+(use-package consult
+  ;; Replace bindings. Lazily loaded by `use-package'.
+  :bind (;; C-c bindings in `mode-specific-map'
+         ("C-c f h" . consult-history)
+         ("C-c f i" . consult-info)
+         ([remap Info-search] . consult-info)
+         ("C-c f b" . consult-buffer)                ;; orig. switch-to-buffer
+         ("C-c f G" . consult-goto-line)             ;; orig. goto-line
+         ("C-c f f" . consult-fd)
+         ("C-c f g" . consult-ripgrep)
+         ("C-c f l" . consult-line))
+  :init
+  ;; Tweak the register preview for `consult-register-load',
+  ;; `consult-register-store' and the built-in commands.
+  (advice-add #'register-preview :override #'consult-register-window)
+  (setq register-preview-delay 0.5)
+  ;; Use Consult to select xref locations with preview
+  (setq xref-show-xrefs-function #'consult-xref
+        xref-show-definitions-function #'consult-xref)
+  :config
+  ;; Preview with a small debounce; disable per-command if it feels laggy.
+  (consult-customize
+   consult-theme :preview-key '(:debounce 0.2 any)
+   consult-ripgrep consult-git-grep consult-grep consult-man
+   consult-bookmark consult-recent-file consult-xref
+   consult-source-bookmark consult-source-file-register
+   consult-source-recent-file consult-source-project-recent-file
+   :preview-key '(:debounce 0.4 any))
+  (setq consult-narrow-key "<"))
+
 ;; Hand-edited modules live in modules/; state lives in var/.
 ;; Loaded after the package bootstrap so modules may use use-package.
 ;; user-init-file is used because `user-emacs-directory' points at var/.
 (add-to-list 'load-path
              (expand-file-name "modules" (file-name-directory user-init-file)))
-(require 'auto-save)
-(require 'completion)
 (require 'undo)
 (require 'markdown)
 (require 'formatting)
