@@ -20,6 +20,16 @@
   (defvar mac-command-modifier)
   (setq mac-command-modifier 'control))
 
+;; Vim-style paragraph motions on Cmd-] and Cmd-[.  Since the Command
+;; key is translated to Control (see above), Cmd-[ arrives as C-[ and
+;; Cmd-] as C-], and the bindings below cover both Command and Control.
+;; C-] normally runs `abort-recursive-edit' and C-[ runs `ESC-prefix';
+;; both are shadowed here.  In a terminal build C-[ is indistinguishable
+;; from ESC, so these bindings are only installed in macOS GUI sessions.
+(when (and (eq system-type 'darwin) (display-graphic-p))
+  (global-set-key (kbd "C-]") #'forward-paragraph)
+  (global-set-key (kbd "C-[") #'backward-paragraph))
+
 ;; which-key: pop up the possible key completions after a prefix key.
 (use-package which-key
   :ensure nil
