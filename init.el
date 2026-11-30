@@ -81,16 +81,8 @@
   :init
   (setq helpful-max-buffers 7))
 
-(use-package server
-  :ensure nil
-  :if (not (daemonp))
-  :preface
-  (defun my-server-start ()
-    "Start the Emacs server if no server process is currently active."
-    (unless (server-running-p)
-      (server-start)))
-  :init
-  (add-hook 'emacs-startup-hook #'my-server-start))
+;; Emacs server: auto-start on launch (see modules/server-config.el).
+(require 'server-config)
 
 (use-package ghostel
   :commands (ghostel
