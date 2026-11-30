@@ -43,22 +43,6 @@
   (which-key-mode 1)
   (which-key-add-key-based-replacements "C-c l" "eglot"))
 
-(use-package eglot
-  :ensure nil
-  :bind (("C-c l e" . eglot)
-         :map eglot-mode-map
-         ("C-c l a" . eglot-code-actions)
-         ("C-c l r" . eglot-rename)
-         ("C-c l f" . eglot-format)
-         ("C-c l o" . eglot-code-action-organize-imports)
-         ("C-c l i" . eglot-find-implementation)
-         ("C-c l t" . eglot-find-typeDefinition)
-         ("C-c l q" . eglot-shutdown))
-  :custom
-  (eglot-autoshutdown t)
-  (eglot-sync-connect nil)
-  (eglot-extend-to-xref t))
-
 (use-package key-chord
   :config
   (key-chord-mode 1)

@@ -9,6 +9,10 @@
 ;; fallback definition finder when no server is active.
 (use-package eglot
   :ensure nil
+  :custom
+  (eglot-autoshutdown t)
+  (eglot-sync-connect nil)
+  (eglot-extend-to-xref t)
   :commands (eglot-ensure
              eglot-format-buffer))
 
