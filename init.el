@@ -50,19 +50,8 @@
 ;; Search and navigation commands: consult (see modules/finder-config.el).
 (require 'finder-config)
 
-(use-package undo-fu
-  :commands (undo-fu-only-undo
-             undo-fu-only-redo
-             undo-fu-only-redo-all
-             undo-fu-disable-checkpoint)
-  :init
-  (global-unset-key (kbd "C-z"))
-  (global-set-key (kbd "C-z") #'undo-fu-only-undo)
-  (global-set-key (kbd "C-S-z") #'undo-fu-only-redo))
-
-(use-package undo-fu-session
-  :init
-  (undo-fu-session-global-mode 1))
+;; Undo: undo-fu + undo-fu-session (see modules/undo.el).
+(require 'undo)
 
 (use-package markdown-mode
   :commands (gfm-mode
