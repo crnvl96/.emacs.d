@@ -1,4 +1,4 @@
-;;; keys.el --- Modifier keys on macOS -*- lexical-binding: t; -*-
+;;; keys.el --- Key configuration -*- lexical-binding: t; -*-
 
 ;; On macOS (GUI), make the Command key behave exactly like Control, so
 ;; pressing e.g. Cmd-x sends C-x, Cmd-c sends C-c and Cmd-f sends C-f —
@@ -19,6 +19,15 @@
   ;; variable.
   (defvar mac-command-modifier)
   (setq mac-command-modifier 'control))
+
+;; which-key: pop up the possible key completions after a prefix key.
+(use-package which-key
+  :ensure nil
+  :custom
+  (which-key-idle-delay 0.5)
+  :config
+  (which-key-mode 1)
+  (which-key-add-key-based-replacements "C-c l" "eglot"))
 
 (provide 'keys)
 ;;; keys.el ends here

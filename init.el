@@ -87,14 +87,6 @@
 ;; Terminal emulator: ghostel (see modules/term-config.el).
 (require 'term-config)
 
-(use-package which-key
-  :ensure nil
-  :custom
-  (which-key-idle-delay 0.5)
-  :config
-  (which-key-mode 1)
-  (which-key-add-key-based-replacements "C-c l" "eglot"))
-
 (setq custom-file (locate-user-emacs-file "custom.el"))
 (load custom-file 'noerror 'nomessage)
 
