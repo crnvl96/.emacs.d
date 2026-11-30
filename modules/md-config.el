@@ -1,7 +1,5 @@
 ;;; md-config.el --- Markdown support (markdown-mode) -*- lexical-binding: t; -*-
 
-;; Markdown editing configuration.
-
 (use-package markdown-mode
   :commands (gfm-mode
              gfm-view-mode

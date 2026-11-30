@@ -46,7 +46,7 @@
 ;; macOS GUI: make Cmd behave like Control (see modules/keys.el).
 (require 'keys)
 
-;; Completion framework: corfu/cape in-buffer, orderless matching style
+;; Completion framework: corfu in-buffer, orderless matching style
 ;; (see modules/completion.el).
 (require 'completion)
 
@@ -64,15 +64,6 @@
 
 ;; Markdown editing (see modules/md-config.el).
 (require 'md-config)
-
-;; Automatic formatting: apheleia (see modules/formatter.el).
-(require 'formatter)
-
-;; LSP: eglot and dumb-jump (see modules/lsp-features.el).
-(require 'lsp-features)
-
-;; Go: go-mode, gopls via eglot, gofmt via apheleia (see modules/go.el).
-(require 'go)
 
 ;; Org mode (see modules/org-config.el).
 (require 'org-config)

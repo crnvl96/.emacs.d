@@ -1,7 +1,5 @@
 ;;; server-config.el --- Emacs server auto-start -*- lexical-binding: t; -*-
 
-;; Start the emacs server on startup so that emacsclient can connect.
-
 (use-package server
   :ensure nil
   :if (not (daemonp))

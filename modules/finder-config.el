@@ -1,8 +1,5 @@
 ;;; finder-config.el --- Search and navigation commands (consult) -*- lexical-binding: t; -*-
 
-;; consult-backed search/navigation commands, replacing a bunch of ad hoc
-;; finders with a single consistent interface.
-
 (use-package consult
   :bind (("C-c f h" . consult-history)
          ("C-c f i" . consult-info)
@@ -14,7 +11,6 @@
          ("C-c f l" . consult-line))
   :init
   (advice-add #'register-preview :override #'consult-register-window)
-  (setq register-preview-delay 0.5)
   (setq xref-show-xrefs-function #'consult-xref
         xref-show-definitions-function #'consult-xref)
   :config

@@ -1,8 +1,5 @@
 ;;; undo.el --- Undo configuration (undo-fu) -*- lexical-binding: t; -*-
 
-;; undo-fu provides linear, command-aware undo; undo-fu-session makes the
-;; undo history persist across sessions.
-
 (use-package undo-fu
   :commands (undo-fu-only-undo
              undo-fu-only-redo

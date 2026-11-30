@@ -1,8 +1,5 @@
 ;;; term-config.el --- Terminal emulator integration (ghostel) -*- lexical-binding: t; -*-
 
-;; ghostel terminal emulator: key bindings, kill-ring integration, and the
-;; ghostel-project integration for project-scoped terminals.
-
 (use-package ghostel
   :commands (ghostel
              ghostel-status-indicator-mode)

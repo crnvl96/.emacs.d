@@ -1,7 +1,5 @@
 ;;; org-config.el --- Org mode configuration -*- lexical-binding: t; -*-
 
-;; Org mode appearance and behavior, plus org-appear for emphasis markers.
-
 (use-package org
   :ensure nil
   :commands (org-mode org-version)

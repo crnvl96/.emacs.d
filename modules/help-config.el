@@ -1,8 +1,5 @@
 ;;; help-config.el --- Better help buffers (helpful) -*- lexical-binding: t; -*-
 
-;; helpful provides richer *Help* buffers than the built-in describe-*
-;; commands, with source links and callable actions.
-
 (use-package helpful
   :commands (helpful-callable
              helpful-variable

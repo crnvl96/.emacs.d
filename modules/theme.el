@@ -1,9 +1,5 @@
 ;;; theme.el --- Theme configuration (ef-themes) -*- lexical-binding: t; -*-
 
-;; Loads ef-themes on top of modus-themes, configured to integrate the
-;; Ef palettes with modus-themes commands and loaded at startup as
-;; `ef-dark'.
-
 (use-package ef-themes
   :demand t
   :config

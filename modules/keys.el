@@ -1,26 +1,9 @@
 ;;; keys.el --- Key configuration -*- lexical-binding: t; -*-
 
-;; On macOS (GUI), make the Command key behave exactly like Control, so
-;; pressing e.g. Cmd-x sends C-x, Cmd-c sends C-c and Cmd-f sends C-f —
-;; whatever Control does.  No keys are remapped one by one; the NS port
-;; checks `mac-command-modifier' when it reads a key event and reports
-;; the chosen modifier instead of the Command key's usual one.  The
-;; physical Control key keeps its meaning, so both Cmd and Control act
-;; as Control.
-;;
-;; macOS-only; on other systems this is a no-op.  Only affects the GUI
-;; build: in a terminal Emacs the terminal sees Cmd before Emacs does
-;; (use the terminal's own key mappings there instead).
-
 (when (eq system-type 'darwin)
-  ;; `mac-command-modifier' is only defined in the macOS builds (an
-  ;; alias of `ns-command-modifier' in the NS port).  Declared here so
-  ;; byte-compiling on other systems does not warn about a free
-  ;; variable.
   (defvar mac-command-modifier)
   (setq mac-command-modifier 'control))
 
-;; C-v and M-v: scroll half a screen instead of a full screen.
 (defun scroll-up-half-screen ()
   "Scroll up (toward the end of the buffer) by half the window height."
   (interactive)
@@ -34,10 +17,6 @@
 (global-set-key (kbd "C-v") #'scroll-up-half-screen)
 (global-set-key (kbd "M-v") #'scroll-down-half-screen)
 
-;; C-k: normally kill to end of line.  When point is at the end of the
-;; line, instead behave as if point were at the beginning of the line,
-;; killing the whole line's contents.  Respects `kill-whole-line' and
-;; passes any prefix argument on to `kill-line'.
 (defun kill-line-or-whole-line (&optional arg)
   "Kill to end of line, or the whole line when point is at end of line.
 When point is not at the end of the line, behave exactly like
@@ -48,10 +27,8 @@ passed through to `kill-line'."
   (when (eolp)
     (beginning-of-line))
   (kill-line arg))
-
 (global-set-key (kbd "C-k") #'kill-line-or-whole-line)
 
-;; which-key: pop up the possible key completions after a prefix key.
 (use-package which-key
   :ensure nil
   :custom
