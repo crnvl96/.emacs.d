@@ -65,21 +65,8 @@
 ;; Org mode (see modules/org-config.el).
 (require 'org-config)
 
-(use-package helpful
-  :commands (helpful-callable
-             helpful-variable
-             helpful-key
-             helpful-command
-             helpful-at-point
-             helpful-function)
-  :bind
-  ([remap describe-command] . helpful-command)
-  ([remap describe-function] . helpful-callable)
-  ([remap describe-key] . helpful-key)
-  ([remap describe-symbol] . helpful-symbol)
-  ([remap describe-variable] . helpful-variable)
-  :init
-  (setq helpful-max-buffers 7))
+;; Better help buffers: helpful (see modules/help-config.el).
+(require 'help-config)
 
 ;; Emacs server: auto-start on launch (see modules/server-config.el).
 (require 'server-config)
