@@ -13,6 +13,7 @@
 (save-place-mode 1)
 (delete-selection-mode 1)
 (global-auto-revert-mode 1)
+(blink-cursor-mode -1)
 
 ;; Absolute line numbers in every non-minibuffer buffer.
 (setq display-line-numbers-type 'absolute)
