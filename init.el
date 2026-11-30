@@ -26,6 +26,7 @@
 (require 'formatting)
 (require 'goto-definition)
 (require 'org-config)
+(require 'eglot-config)
 (require 'ui)
 
 (use-package which-key
