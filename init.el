@@ -71,6 +71,9 @@
 ;; LSP: eglot and dumb-jump (see modules/lsp-features.el).
 (require 'lsp-features)
 
+;; Go: go-mode, gopls via eglot, gofmt via apheleia (see modules/go.el).
+(require 'go)
+
 ;; Org mode (see modules/org-config.el).
 (require 'org-config)
 
