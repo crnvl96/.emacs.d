@@ -53,17 +53,8 @@
 ;; Undo: undo-fu + undo-fu-session (see modules/undo.el).
 (require 'undo)
 
-(use-package markdown-mode
-  :commands (gfm-mode
-             gfm-view-mode
-             markdown-mode
-             markdown-view-mode)
-  :mode (("\\.markdown\\'" . markdown-mode)
-         ("\\.md\\'" . markdown-mode)
-         ("README\\.md\\'" . gfm-mode))
-  :bind
-  (:map markdown-mode-map
-        ("C-c C-e" . markdown-do)))
+;; Markdown editing (see modules/md-config.el).
+(require 'md-config)
 
 ;; Automatic formatting: apheleia (see modules/formatter.el).
 (require 'formatter)
