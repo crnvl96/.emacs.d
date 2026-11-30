@@ -30,5 +30,40 @@
   :commands org-appear-mode
   :hook (org-mode . org-appear-mode))
 
+;; Scratch org buffer that exports itself to the clipboard as Markdown.
+;; `my/org-scratch' opens a fresh *org-scratch* buffer (not visiting a
+;; file; safe to kill without prompting).  C-x # inside it exports the
+;; buffer to Markdown, pushes it onto the kill ring (and the clipboard on
+;; GUI frames / with a terminal clipboard helper), and closes the buffer.
+;; C-x k closes without exporting. Both bindings are buffer-local only.
+(declare-function org-export-string-as "ox" (string backend &optional body-only ext-plist))
+(defun my/org-scratch-export-and-quit ()
+  "Export the scratch org buffer as Markdown, then close it.
+The Markdown goes onto the kill ring; with `select-enable-clipboard'
+(the default) it also lands on the system clipboard."
+  (interactive)
+  (require 'ox-md)
+  (let ((markdown (org-export-string-as (buffer-string) 'md t '(:with-toc nil))))
+    (kill-new markdown)
+    (message "Org buffer copied as Markdown (%d chars)" (length markdown)))
+  (set-buffer-modified-p nil)      ; killing without a "modified buffer" prompt
+  (kill-buffer (current-buffer)))
+
+(defun my/org-scratch-discard ()
+  "Close the scratch buffer without copying anything."
+  (interactive)
+  (set-buffer-modified-p nil)
+  (kill-buffer (current-buffer)))
+
+(defun my/org-scratch ()
+  "Open a new scratch org buffer.
+C-x # exports it to Markdown and closes it; C-x k closes it, discarding."
+  (interactive)
+  (let ((buf (generate-new-buffer "*org-scratch*")))
+    (switch-to-buffer buf)
+    (org-mode)
+    (local-set-key (kbd "C-x #") #'my/org-scratch-export-and-quit)
+    (local-set-key (kbd "C-x k") #'my/org-scratch-discard)))
+
 (provide 'org-config)
 ;;; org-config.el ends here
