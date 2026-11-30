@@ -14,6 +14,11 @@
       ring-bell-function #'ignore)
 
 (column-number-mode 1)
+(recentf-mode 1)
+(savehist-mode 1)
+(save-place-mode 1)
+(delete-selection-mode 1)
+(global-auto-revert-mode 1)
 
 ;; Absolute line numbers in every non-minibuffer buffer.
 (setq display-line-numbers-type 'absolute)
@@ -35,68 +40,10 @@
 ;; elsewhere.  Replaces exec-path-from-shell (see modules/path.el).
 (require 'path)
 
-(use-package recentf
-  :ensure nil
-  :init
-  (setq recentf-auto-cleanup (if (daemonp) 300 'never))
-  (setq recentf-exclude
-        (list "\\.tar$" "\\.tbz2$" "\\.tbz$" "\\.tgz$" "\\.bz2$"
-              "\\.bz$" "\\.gz$" "\\.gzip$" "\\.xz$" "\\.zip$"
-              "\\.7z$" "\\.rar$"
-              "COMMIT_EDITMSG\\'"
-              "\\.\\(?:gz\\|gif\\|svg\\|png\\|jpe?g\\|bmp\\|xpm\\)$"
-              "-autoloads\\.el$" "autoload\\.el$"))
-  (recentf-mode 1)
-  :config
-  ;; A cleanup depth of -90 ensures that `recentf-cleanup' runs before
-  ;; `recentf-save-list', allowing stale entries to be removed before the list
-  ;; is saved by `recentf-save-list', which is automatically added to
-  ;; `kill-emacs-hook' by `recentf-mode'.
-  (add-hook 'kill-emacs-hook #'recentf-cleanup -90))
-
-(use-package savehist
-  :ensure nil
-  :init
-  (setq history-length 300)
-  (setq savehist-autosave-interval 600)
-  (savehist-mode 1))
-
-(use-package saveplace
-  :ensure nil
-  :init
-  (setq save-place-limit 400)
-  (save-place-mode 1))
-
-;; Native compilation reports only "important" warnings by default;
-;; report every warning (and all errors) from async native compilation
-;; so nothing is silently dropped from *Async-native-compile-log*.
-;; Warnings are not persisted to disk; save the buffer before quitting:
-;;   C-x b *Warnings* RET
-;;   C-x C-w ~/emacs-warnings.log RET
-;; *Warnings* holds only the filtered, user-facing warnings. For the
-;; complete record, save the other two buffers the same way:
-;;   *Async-native-compile-log* - full raw native-compiler output
-;;   *Compile-Log* - byte-compilation warnings (packages)
-(setq native-comp-async-warnings-errors-kind 'all)
-
 (setq-default indent-tabs-mode nil)
-(delete-selection-mode 1)
-
-(setq auto-revert-interval 3
-      auto-revert-remote-files nil
-      auto-revert-use-notify t
-      auto-revert-avoid-polling nil)
-(global-auto-revert-mode 1)
-
 (setq auto-save-default t
       auto-save-interval 300
       auto-save-timeout 30)
-
-(let ((recovery-dir (locate-user-emacs-file "recovery/")))
-  (make-directory recovery-dir t)
-  (setq backup-directory-alist (list (cons "." recovery-dir)))
-  (add-to-list 'auto-save-file-name-transforms
-               (list ".*" recovery-dir 'sha256) 'append))
 
 (use-package corfu
   :init
@@ -106,8 +53,7 @@
   (global-corfu-mode 1))
 
 (use-package cape
-  :commands (cape-dabbrev cape-file cape-elisp-block)
-  :bind ("C-c p" . cape-prefix-map)
+  :commands (cape-file)
   :init
   (add-hook 'completion-at-point-functions #'cape-file))
 
@@ -122,8 +68,6 @@
   (setq completion-pcm-leading-wildcard t))
 
 (use-package marginalia
-  :bind (:map minibuffer-local-map
-              ("M-A" . marginalia-cycle))
   :init
   (marginalia-mode 1))
 
@@ -219,14 +163,6 @@
   :commands (eglot-ensure
              eglot-format-buffer))
 
-(use-package buffer-terminator
-  :demand t
-  :config
-  (setq buffer-terminator-verbose nil)
-  (setq buffer-terminator-inactivity-timeout (* 30 60))
-  (setq buffer-terminator-interval (* 10 60))
-  (buffer-terminator-mode 1))
-
 (use-package helpful
   :commands (helpful-callable
              helpful-variable
@@ -295,13 +231,6 @@
   :config
   (which-key-mode 1)
   (which-key-add-key-based-replacements "C-c l" "eglot"))
-
-(use-package key-chord
-  :config
-  (key-chord-mode 1)
-  (dolist (chord '("jk" "kl" "sd" "df"))
-    (key-chord-define-global chord 'Control-X-prefix)
-    (key-chord-define key-translation-map chord (kbd "C-x"))))
 
 (setq custom-file (locate-user-emacs-file "custom.el"))
 (load custom-file 'noerror 'nomessage)
