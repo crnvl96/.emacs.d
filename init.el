@@ -29,7 +29,6 @@
 (require 'eglot-config)
 (require 'buffers)
 (require 'helpful-config)
-(require 'avy-config)
 (require 'server-config)
 (require 'ghostel-config)
 (require 'ef-themes-config)
