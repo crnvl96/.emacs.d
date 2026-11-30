@@ -27,11 +27,11 @@
 (when (fboundp 'scroll-bar-mode)
   (scroll-bar-mode -1))
 
-;; Size new frames to 160x60 using Berkeley Mono 16pt before frame creation.
+;; Size new frames to 120x40 using Berkeley Mono 20pt before frame creation.
 (setq default-frame-alist
-      (append '((width . 160)
-                (height . 60)
-                (font . "Berkeley Mono-16"))
+      (append '((width . 120)
+                (height . 40)
+                (font . "Berkeley Mono-20"))
               default-frame-alist))
 
 ;;; early-init.el ends here
