@@ -34,22 +34,23 @@
 ;; package-vc determines releases from the "Package-Version:" header, which
 ;; still reads 2.2 at the 2.3 tag. `:vc' implies its own install, so the
 ;; archive fallback in `use-package-always-ensure' is automatically skipped.
+;; Only install/load outside macOS: on macOS this machine launches Emacs
+;; from the terminal, which inherits the full shell environment. On other
+;; platforms (desktop launchers, systemd --user daemons, ...) GUI/daemon
+;; Emacs can get a minimal environment, so the shell env is imported there.
 (use-package exec-path-from-shell
-             :if (or (display-graphic-p) (daemonp))
+             :if (and (not (eq system-type 'darwin))
+                      (or (display-graphic-p) (daemonp)))
              :demand t
              :vc (:url "https://github.com/purcell/exec-path-from-shell"
                        :rev "2.3")
              :functions exec-path-from-shell-initialize
+             ;; Keep the default arguments ("-l" "-i"): PATH is assembled in
+             ;; `.zshrc' (mise activate, plus brew/cargo from `.zprofile'/
+             ;; `.zshenv'), so a non-interactive login shell would miss the
+             ;; mise shims and tool bin dirs. Cost is only ~70ms.
              :config
-             ;; Capture the environment from a login (non-interactive)
-             ;; shell only: `.zshrc' here exports no variables that this
-             ;; package imports (PATH comes from `.zshenv'/`.zprofile'),
-             ;; and the interactive shell costs ~10x more. If you ever
-             ;; export PATH etc. from `.zshrc', remove this line again.
-             (setq exec-path-from-shell-arguments '("-l"))
-             (dolist (var '("TMPDIR"
-                            "SSH_AUTH_SOCK" "SSH_AGENT_PID"
-                            "GPG_AGENT_INFO"
+             (dolist (var '("TMPDIR" "SSH_AUTH_SOCK"
                             "LANG" "LC_CTYPE"))
                (add-to-list 'exec-path-from-shell-variables var))
              (exec-path-from-shell-initialize))
