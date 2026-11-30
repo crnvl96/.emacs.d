@@ -101,18 +101,8 @@
              apheleia-global-mode)
   :hook ((prog-mode . apheleia-mode)))
 
-(use-package dumb-jump
-  :commands dumb-jump-xref-activate
-  :init
-  (with-eval-after-load 'xref
-    (add-hook 'xref-backend-functions #'dumb-jump-xref-activate 80))
-  (setq dumb-jump-aggressive nil)
-  (setq dumb-jump-max-find-time 3)
-  (setq dumb-jump-selector 'completing-read)
-  :config
-  (when (executable-find "rg")
-    (setq dumb-jump-force-searcher 'rg)
-    (setq dumb-jump-prefer-searcher 'rg)))
+;; LSP: eglot and dumb-jump (see modules/lsp-features.el).
+(require 'lsp-features)
 
 (use-package org
   :ensure nil
@@ -128,15 +118,6 @@
 (use-package org-appear
   :commands org-appear-mode
   :hook (org-mode . org-appear-mode))
-
-(use-package eglot
-  :ensure nil
-  :custom
-  (eglot-autoshutdown t)
-  (eglot-sync-connect nil)
-  (eglot-extend-to-xref t)
-  :commands (eglot-ensure
-             eglot-format-buffer))
 
 (use-package helpful
   :commands (helpful-callable
