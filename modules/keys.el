@@ -1,0 +1,24 @@
+;;; keys.el --- Modifier keys on macOS -*- lexical-binding: t; -*-
+
+;; On macOS (GUI), make the Command key behave exactly like Control, so
+;; pressing e.g. Cmd-x sends C-x, Cmd-c sends C-c and Cmd-f sends C-f —
+;; whatever Control does.  No keys are remapped one by one; the NS port
+;; checks `mac-command-modifier' when it reads a key event and reports
+;; the chosen modifier instead of the Command key's usual one.  The
+;; physical Control key keeps its meaning, so both Cmd and Control act
+;; as Control.
+;;
+;; macOS-only; on other systems this is a no-op.  Only affects the GUI
+;; build: in a terminal Emacs the terminal sees Cmd before Emacs does
+;; (use the terminal's own key mappings there instead).
+
+(when (eq system-type 'darwin)
+  ;; `mac-command-modifier' is only defined in the macOS builds (an
+  ;; alias of `ns-command-modifier' in the NS port).  Declared here so
+  ;; byte-compiling on other systems does not warn about a free
+  ;; variable.
+  (defvar mac-command-modifier)
+  (setq mac-command-modifier 'control))
+
+(provide 'keys)
+;;; keys.el ends here

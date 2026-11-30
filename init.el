@@ -1,13 +1,7 @@
 ;;; init.el --- Minimal Emacs defaults -*- lexical-binding: t; -*-
 
-;; `package-enable-at-startup' is nil (see early-init.el), so activation
-;; must happen here instead — otherwise installed packages are not on the
-;; load-path on any launch after the first one (the first launch only
-;; succeeds because `use-package' installs, and installs activate).
 (package-initialize)
-
 (require 'use-package)
-
 (setq use-package-always-ensure t)
 
 (setq inhibit-startup-screen t
@@ -23,6 +17,8 @@
 ;; Absolute line numbers in every non-minibuffer buffer.
 (setq display-line-numbers-type 'absolute)
 (global-display-line-numbers-mode 1)
+
+(setq-default indent-tabs-mode nil)
 
 (set-face-attribute 'default nil :family "Berkeley Mono" :height 160)
 (set-face-attribute 'fixed-pitch nil :family "Berkeley Mono" :height 160)
@@ -40,36 +36,15 @@
 ;; elsewhere.  Replaces exec-path-from-shell (see modules/path.el).
 (require 'path)
 
-(setq-default indent-tabs-mode nil)
-(setq auto-save-default t
-      auto-save-interval 300
-      auto-save-timeout 30)
+;; macOS GUI: make Cmd behave like Control (see modules/keys.el).
+(require 'keys)
 
-(use-package corfu
-  :init
-  (setq text-mode-ispell-word-completion nil)
-  (setq read-extended-command-predicate #'command-completion-default-include-p)
-  (setq tab-always-indent 'complete)
-  (global-corfu-mode 1))
+;; Completion framework: corfu/cape in-buffer, orderless matching style
+;; (see modules/completion.el).
+(require 'completion)
 
-(use-package cape
-  :commands (cape-file)
-  :init
-  (add-hook 'completion-at-point-functions #'cape-file))
-
-(use-package vertico
-  :init
-  (vertico-mode 1))
-
-(use-package orderless
-  :init
-  (setq completion-styles '(orderless basic))
-  (setq completion-category-overrides '((file (styles partial-completion))))
-  (setq completion-pcm-leading-wildcard t))
-
-(use-package marginalia
-  :init
-  (marginalia-mode 1))
+;; Minibuffer completion UI: vertico + marginalia (see modules/minibuffer-config.el).
+(require 'minibuffer-config)
 
 (use-package consult
   :bind (("C-c f h" . consult-history)
