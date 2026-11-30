@@ -39,8 +39,9 @@
 ;; Theme: ef-themes on top of modus-themes (see modules/theme.el).
 (require 'theme)
 
-;; Import PATH (and a few env vars) from the login shell on macOS; a no-op
-;; elsewhere.  Replaces exec-path-from-shell (see modules/path.el).
+;; Import PATH (and a few env vars) from the login shell on macOS, and on
+;; Linux when Emacs wasn't started from a terminal (GUI/daemon).  Replaces
+;; exec-path-from-shell (see modules/path.el).
 (require 'path)
 
 ;; macOS GUI: make Cmd behave like Control (see modules/keys.el).
