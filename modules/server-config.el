@@ -30,5 +30,16 @@
   ;; Start the server only after Emacs has finished initializing.
   (add-hook 'emacs-startup-hook #'my-server-start))
 
+;; Inside Emacs, child processes (ghostel, shell/eshell, `M-x compile',
+;; magit, git commit, crontab -e, ...) should use this same instance as their
+;; editor: point EDITOR and VISUAL at emacsclient. `emacsclient' blocks until
+;; the editing session ends (C-x # / `server-edit') and then exits, letting
+;; the calling tool resume. `exec-path-from-shell' does not import
+;; EDITOR/VISUAL, so this is not overwritten; the login shell keeps nvim.
+;; Note the plain `emacsclient' reuses the existing frame -- no `--tty', or
+;; it would open a nested terminal frame inside ghostel.
+(setenv "EDITOR" "emacsclient")
+(setenv "VISUAL" "emacsclient")
+
 (provide 'server-config)
 ;;; server-config.el ends here
