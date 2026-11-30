@@ -22,30 +22,24 @@
   (make-directory user-emacs-directory t))
 
 (setq
-  use-package-expand-minimally t
-  use-package-minimum-reported-time (if init-file-debug 0 0.1)
-  use-package-verbose init-file-debug
-  use-package-always-ensure (not noninteractive)
-  package-enable-at-startup nil  ; Let the init.el file handle this
-  package-quickstart-file (expand-file-name "package-quickstart.el" user-emacs-directory)
-  package-archives '(("melpa"        . "https://melpa.org/packages/")
-                     ("gnu"          . "https://elpa.gnu.org/packages/")
-                     ("nongnu"       . "https://elpa.nongnu.org/nongnu/")
-                     ("melpa-stable" . "https://stable.melpa.org/packages/"))
-  package-archive-priorities '(("gnu"    . 99)
-                               ("nongnu" . 80)
-                               ("melpa"  . 70)
-                               ("melpa-stable" . 50)))
+ use-package-expand-minimally t
+ use-package-minimum-reported-time (if init-file-debug 0 0.1)
+ use-package-verbose init-file-debug
+ use-package-always-ensure (not noninteractive)
+ package-enable-at-startup nil  ; Let the init.el file handle this
+ package-quickstart-file (expand-file-name "package-quickstart.el" user-emacs-directory)
+ package-archives '(("melpa"        . "https://melpa.org/packages/")
+                    ("gnu"          . "https://elpa.gnu.org/packages/")
+                    ("nongnu"       . "https://elpa.nongnu.org/nongnu/")
+                    ("melpa-stable" . "https://stable.melpa.org/packages/"))
+ package-archive-priorities '(("gnu"    . 99)
+                              ("nongnu" . 80)
+                              ("melpa"  . 70)
+                              ("melpa-stable" . 50)))
 
 (when (fboundp 'tool-bar-mode)
   (tool-bar-mode -1))
 (when (fboundp 'scroll-bar-mode)
   (scroll-bar-mode -1))
-
-(setq default-frame-alist
-      (append '((width . 120)
-                (height . 40)
-                (font . "Berkeley Mono-16"))
-              default-frame-alist))
 
 ;;; early-init.el ends here

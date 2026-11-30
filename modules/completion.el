@@ -11,10 +11,6 @@
   (setq tab-always-indent 'complete)
   (global-corfu-mode 1))
 
-(use-package cape
-  :init
-  (add-hook 'completion-at-point-functions #'cape-file))
-
 (use-package orderless
   :init
   (setq completion-styles '(orderless basic))
