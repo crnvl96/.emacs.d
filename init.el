@@ -30,6 +30,7 @@
 (require 'buffers)
 (require 'helpful-config)
 (require 'avy-config)
+(require 'server-config)
 (require 'ui)
 
 (use-package which-key
