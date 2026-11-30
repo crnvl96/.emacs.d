@@ -24,6 +24,11 @@
    ("M-n" . (lambda () (interactive) (ghostel-send-key "n" "ctrl"))))
   :hook (after-init . ghostel-status-indicator-mode)
   :config
+  ;; C-u: send ^U to the terminal (readline's `unix-line-discard': kill from
+  ;; point back to the start of the line) instead of Emacs' `universal-argument',
+  ;; matching a normal terminal.  Drop it from the pass-through exceptions;
+  ;; setopt runs the defcustom's :set function, which rebuilds the keymap.
+  (setopt ghostel-keymap-exceptions (remove "C-u" ghostel-keymap-exceptions))
   ;; C-k: send C-k to the terminal and save the killed text into the kill-ring
   (defun my/ghostel-send-C-k-and-kill ()
     "Send `C-k' to ghostel and save the killed text into the kill-ring."
