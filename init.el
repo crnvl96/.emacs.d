@@ -65,11 +65,11 @@
 ;; Markdown editing (see modules/md-config.el).
 (require 'md-config)
 
-;; Jump to definition via dumb-jump (see modules/dumb-jump.el).
-(require 'dumb-jump)
-
 ;; Org mode (see modules/org-config.el).
 (require 'org-config)
+
+;; Go editing (see modules/go-config.el).
+(require 'go-config)
 
 ;; Git: magit (see modules/git.el).
 (require 'git)
