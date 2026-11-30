@@ -14,6 +14,7 @@
 (delete-selection-mode 1)
 (global-auto-revert-mode 1)
 (blink-cursor-mode -1)
+(global-hl-line-mode 1)
 
 ;; Do not break long lines onto the next screen line; truncate them at
 ;; the window edge instead.  Scroll horizontally with `C-x <' / `C-x >',
