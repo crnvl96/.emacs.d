@@ -27,6 +27,7 @@
 (require 'goto-definition)
 (require 'org-config)
 (require 'eglot-config)
+(require 'buffers)
 (require 'ui)
 
 (use-package which-key
