@@ -22,6 +22,7 @@
 (require 'auto-save)
 (require 'completion)
 (require 'undo)
+(require 'markdown)
 (require 'ui)
 
 (use-package which-key
