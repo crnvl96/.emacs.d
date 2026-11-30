@@ -47,29 +47,8 @@
 ;; Minibuffer completion UI: vertico + marginalia (see modules/minibuffer-config.el).
 (require 'minibuffer-config)
 
-(use-package consult
-  :bind (("C-c f h" . consult-history)
-         ("C-c f i" . consult-info)
-         ([remap Info-search] . consult-info)
-         ("C-c f b" . consult-buffer)
-         ("C-c f G" . consult-goto-line)
-         ("C-c f f" . consult-fd)
-         ("C-c f g" . consult-ripgrep)
-         ("C-c f l" . consult-line))
-  :init
-  (advice-add #'register-preview :override #'consult-register-window)
-  (setq register-preview-delay 0.5)
-  (setq xref-show-xrefs-function #'consult-xref
-        xref-show-definitions-function #'consult-xref)
-  :config
-  (consult-customize
-   consult-theme :preview-key '(:debounce 0.2 any)
-   consult-ripgrep consult-git-grep consult-grep consult-man
-   consult-bookmark consult-recent-file consult-xref
-   consult-source-bookmark consult-source-file-register
-   consult-source-recent-file consult-source-project-recent-file
-   :preview-key '(:debounce 0.4 any))
-  (setq consult-narrow-key "<"))
+;; Search and navigation commands: consult (see modules/finder-config.el).
+(require 'finder-config)
 
 (use-package undo-fu
   :commands (undo-fu-only-undo
