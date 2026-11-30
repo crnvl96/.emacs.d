@@ -25,6 +25,7 @@
 (require 'markdown)
 (require 'formatting)
 (require 'goto-definition)
+(require 'org-config)
 (require 'ui)
 
 (use-package which-key
