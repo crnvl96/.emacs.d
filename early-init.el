@@ -40,6 +40,20 @@
                               ("melpa"  . 70)
                               ("melpa-stable" . 50)))
 
+;; Frame appearance: less clutter, and an internal border that makes the
+;; frame read as a single surface. Applied via `default-frame-alist' so the
+;; initial frame respects them too.
+(add-to-list 'default-frame-alist '(tool-bar-lines . 0))
+(add-to-list 'default-frame-alist '(menu-bar-lines . 0))
+(add-to-list 'default-frame-alist '(undecorated . nil))
+(add-to-list 'default-frame-alist '(vertical-scroll-bars . nil))
+(add-to-list 'default-frame-alist '(horizontal-scroll-bars . nil))
+(add-to-list 'default-frame-alist '(internal-border-width . 18))
+(add-to-list 'default-frame-alist '(child-frame-border-width . 2))
+;; `undecorated-round' is only meaningful on macOS (rounded window corners).
+(when (eq system-type 'darwin)
+  (add-to-list 'default-frame-alist '(undecorated-round . t)))
+
 (when (fboundp 'tool-bar-mode)
   (tool-bar-mode -1))
 (when (fboundp 'scroll-bar-mode)
