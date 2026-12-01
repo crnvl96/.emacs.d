@@ -1,4 +1,4 @@
-;;; help-config.el --- Better help buffers (helpful) -*- lexical-binding: t; -*-
+;;; init-help.el --- Better help buffers (helpful) -*- lexical-binding: t; -*-
 
 (use-package helpful
   :commands (helpful-callable
@@ -16,5 +16,5 @@
   :init
   (setq helpful-max-buffers 7))
 
-(provide 'help-config)
-;;; help-config.el ends here
+(provide 'init-help)
+;;; init-help.el ends here

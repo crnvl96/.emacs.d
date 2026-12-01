@@ -1,4 +1,4 @@
-;;; term-config.el --- Terminal emulator integration (ghostel) -*- lexical-binding: t; -*-
+;;; init-term.el --- Terminal emulator integration (ghostel) -*- lexical-binding: t; -*-
 
 (use-package ghostel
   :ensure t
@@ -48,7 +48,7 @@
 
 (use-package consult-ghostel
   :ensure t
-  ;; No :after: consult loads lazily in finder-config, so deferring this
+  ;; No :after: consult loads lazily in init-finder, so deferring this
   ;; form behind both features would delay it past `after-init-hook' and
   ;; `consult-ghostel-mode' would never activate.
   :hook (after-init . consult-ghostel-mode)
@@ -58,5 +58,5 @@
          :map ghostel-semi-char-mode-map
          ("C-c h" . consult-ghostel-history)))
 
-(provide 'term-config)
-;;; term-config.el ends here
+(provide 'init-term)
+;;; init-term.el ends here

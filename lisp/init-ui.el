@@ -1,4 +1,4 @@
-;;; ui.el --- UI configuration -*- lexical-binding: t; -*-
+;;; init-ui.el --- UI configuration -*- lexical-binding: t; -*-
 
 (use-package pulsar
   :ensure t
@@ -37,5 +37,5 @@
            :scroll-bar-width 8
            :fringe-width 8)))
 
-(provide 'ui)
-;;; ui.el ends here
+(provide 'init-ui)
+;;; init-ui.el ends here

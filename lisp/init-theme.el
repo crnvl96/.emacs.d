@@ -1,4 +1,4 @@
-;;; theme.el --- Theme configuration (ef-themes) -*- lexical-binding: t; -*-
+;;; init-theme.el --- Theme configuration (ef-themes) -*- lexical-binding: t; -*-
 
 (use-package ef-themes
   :demand t
@@ -8,5 +8,5 @@
   (setq modus-themes-italic-constructs t)
   (modus-themes-load-theme 'ef-dark))
 
-(provide 'theme)
-;;; theme.el ends here
+(provide 'init-theme)
+;;; init-theme.el ends here

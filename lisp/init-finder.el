@@ -1,4 +1,4 @@
-;;; finder-config.el --- Search and navigation commands (consult) -*- lexical-binding: t; -*-
+;;; init-finder.el --- Search and navigation commands (consult) -*- lexical-binding: t; -*-
 
 (use-package consult
   :bind (("C-c f h" . consult-history)
@@ -23,5 +23,5 @@
    :preview-key '(:debounce 0.4 any))
   (setq consult-narrow-key "<"))
 
-(provide 'finder-config)
-;;; finder-config.el ends here
+(provide 'init-finder)
+;;; init-finder.el ends here

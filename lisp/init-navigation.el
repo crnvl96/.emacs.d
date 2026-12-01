@@ -1,4 +1,4 @@
-;;; navigation.el --- Jump and window navigation (avy, ace-window) -*- lexical-binding: t; -*-
+;;; init-navigation.el --- Jump and window navigation (avy, ace-window) -*- lexical-binding: t; -*-
 
 (declare-function avy-isearch "avy")
 (use-package avy
@@ -25,5 +25,5 @@
     (setq dumb-jump-force-searcher 'rg)
     (setq dumb-jump-prefer-searcher 'rg)))
 
-(provide 'navigation)
-;;; navigation.el ends here
+(provide 'init-navigation)
+;;; init-navigation.el ends here

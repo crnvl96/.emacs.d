@@ -1,4 +1,4 @@
-;;; keys.el --- Key configuration -*- lexical-binding: t; -*-
+;;; init-keys.el --- Key configuration -*- lexical-binding: t; -*-
 
 (when (eq system-type 'darwin)
   (defvar mac-command-modifier)
@@ -36,5 +36,5 @@ passed through to `kill-line'."
   :config
   (which-key-mode 1))
 
-(provide 'keys)
-;;; keys.el ends here
+(provide 'init-keys)
+;;; init-keys.el ends here

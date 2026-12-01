@@ -1,4 +1,4 @@
-;;; server-config.el --- Emacs server auto-start -*- lexical-binding: t; -*-
+;;; init-server.el --- Emacs server auto-start -*- lexical-binding: t; -*-
 
 (use-package server
   :ensure nil
@@ -11,5 +11,5 @@
   :init
   (add-hook 'emacs-startup-hook #'my-server-start))
 
-(provide 'server-config)
-;;; server-config.el ends here
+(provide 'init-server)
+;;; init-server.el ends here

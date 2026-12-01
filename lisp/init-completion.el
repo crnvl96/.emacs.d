@@ -1,4 +1,4 @@
-;;; completion.el --- Completion framework (corfu, orderless) -*- lexical-binding: t; -*-
+;;; init-completion.el --- Completion framework (corfu, orderless) -*- lexical-binding: t; -*-
 
 (use-package orderless
   :init
@@ -6,5 +6,5 @@
   (setq completion-category-overrides '((file (styles partial-completion))))
   (setq completion-pcm-leading-wildcard t))
 
-(provide 'completion)
-;;; completion.el ends here
+(provide 'init-completion)
+;;; init-completion.el ends here

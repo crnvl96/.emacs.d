@@ -1,4 +1,4 @@
-;;; undo.el --- Undo configuration (undo-fu) -*- lexical-binding: t; -*-
+;;; init-undo.el --- Undo configuration (undo-fu) -*- lexical-binding: t; -*-
 
 (use-package undo-fu
   :commands (undo-fu-only-undo
@@ -14,5 +14,5 @@
   :init
   (undo-fu-session-global-mode 1))
 
-(provide 'undo)
-;;; undo.el ends here
+(provide 'init-undo)
+;;; init-undo.el ends here

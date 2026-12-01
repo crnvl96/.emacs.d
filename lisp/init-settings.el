@@ -1,4 +1,4 @@
-;;; settings.el --- Settings configuration -*- lexical-binding: t; -*-
+;;; init-settings.el --- Settings configuration -*- lexical-binding: t; -*-
 
 (setq inhibit-startup-screen t
       ring-bell-function #'ignore)
@@ -23,5 +23,5 @@
 
 (setq-default indent-tabs-mode nil)
 
-(provide 'settings)
-;;; settings.el ends here
+(provide 'init-settings)
+;;; init-settings.el ends here

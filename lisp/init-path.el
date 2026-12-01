@@ -1,4 +1,4 @@
-;;; path.el --- Import PATH from the login shell (macOS, Linux) -*- lexical-binding: t; -*-
+;;; init-path.el --- Import PATH from the login shell (macOS, Linux) -*- lexical-binding: t; -*-
 
 ;; GUI/daemon Emacs can start with a minimal environment, not the PATH
 ;; assembled by the shell (mise shims, Homebrew/cargo paths from the
@@ -59,9 +59,9 @@ imported.  Trim it to just PATH if you only want the executable search path.")
                            (string-match (regexp-quote marker) raw payload-start))))
     (cond
      ((not raw)
-      (message "path.el: shell %s exited non-zero; environment not imported" shell))
+      (message "init-path.el: shell %s exited non-zero; environment not imported" shell))
      ((not (and payload-start payload-end))
-      (message "path.el: could not find markers in shell output; environment not imported"))
+      (message "init-path.el: could not find markers in shell output; environment not imported"))
      (t
       ;; The payload is NUL-separated values wrapped in NULs: "\0v1\0v2\0...".
       ;; Drop the leading/trailing empty strings; interior empties stay for
@@ -79,5 +79,5 @@ imported.  Trim it to just PATH if you only want the executable search path.")
                 (setq exec-path (append (split-string value path-separator t)
                                         (list exec-directory))))))))))))
 
-(provide 'path)
-;;; path.el ends here
+(provide 'init-path)
+;;; init-path.el ends here
