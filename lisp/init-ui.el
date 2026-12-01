@@ -19,23 +19,23 @@
 
 (use-package spacious-padding
   :ensure t
-  :init
-  (spacious-padding-mode 1)
+  :if (not noninteractive)  ; interactive sessions only, like dfrosted's `env-interactive-p`
   :config
-  (setq spacious-padding-subtle-frame-lines
-      '( :mode-line-active spacious-padding-line-active
-         :mode-line-inactive spacious-padding-line-inactive
-         :header-line-active spacious-padding-line-active
-         :header-line-inactive spacious-padding-line-inactive))
   (setq spacious-padding-widths
-        '( :internal-border-width 15
+        '( :internal-border-width 14
            :header-line-width 4
            :mode-line-width 6
-           :custom-button-width 3
            :tab-width 4
-           :right-divider-width 30
-           :scroll-bar-width 8
-           :fringe-width 8)))
+           :right-divider-width 14
+           :scroll-bar-width 8))
+  (spacious-padding-mode 1))
+
+;; Vertical window divider between side-by-side windows. The 18px default
+;; is what dfrosted sets; spacious-padding (interactive sessions) then
+;; forces the frame parameter to its own :right-divider-width (14px).
+(setq window-divider-default-right-width 18
+      window-divider-default-places 'right-only)
+(window-divider-mode 1)
 
 ;; colorful-mode: paint color literals (#rrggbb, rgb(), hsl(), color names,
 ;; ...) in buffers with their actual colors — handy in configs and CSS.
