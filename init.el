@@ -15,7 +15,7 @@
 (require 'init-theme)
 (require 'init-path)
 (require 'init-keys)
-(require 'init-completion)
+(require 'init-orderless)
 (require 'init-minibuffer)
 (require 'init-finder)
 (require 'init-navigation)
