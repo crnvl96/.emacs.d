@@ -22,7 +22,6 @@
 (require 'dired-config)
 (require 'undo)
 (require 'init-treesit)
-(require 'go-config)
 (require 'git)
 (require 'help-config)
 (require 'server-config)
