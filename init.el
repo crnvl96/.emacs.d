@@ -46,6 +46,7 @@
 (require 'init-completion)
 (require 'init-finder)
 (require 'init-navigation)
+(require 'init-selection)
 (require 'init-project)
 (require 'init-dired)
 (require 'init-undo)
