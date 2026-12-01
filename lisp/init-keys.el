@@ -17,6 +17,19 @@
 (global-set-key (kbd "C-v") #'scroll-up-half-screen)
 (global-set-key (kbd "M-v") #'scroll-down-half-screen)
 
+;; Unshifted jumps. The stock bindings for these all need Shift on a
+;; US layout (M-{ / M-} / M-< / M->), so add homerow/arrow alternatives.
+;; Stock bindings stay in place; modes with their own M-p/M-n or
+;; M-up/M-down (Info, comint, org-mode, ...) keep theirs via mode maps.
+;;
+;;   M-p / M-n          prev/next paragraph    (cf. built-in C-<up> / C-<down>)
+;;   M-<up> / M-<down>  top/bottom of buffer   (cf. built-in C-<home> / C-<end>)
+;; `mac-command-modifier' is `control' here, so C-<up>/C-<down> is ⌘↑/⌘↓.
+(global-set-key (kbd "M-p") #'backward-paragraph)
+(global-set-key (kbd "M-n") #'forward-paragraph)
+(global-set-key (kbd "M-<up>") #'beginning-of-buffer)
+(global-set-key (kbd "M-<down>") #'end-of-buffer)
+
 (defun kill-line-or-whole-line (&optional arg)
   "Kill to end of line, or the whole line when point is at end of line.
 When point is not at the end of the line, behave exactly like
