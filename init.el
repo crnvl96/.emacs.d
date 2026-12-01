@@ -1,8 +1,10 @@
 ;;; init.el --- Minimal Emacs defaults -*- lexical-binding: t; -*-
 
 (package-initialize)
+;; use-package behavior variables are set in early-init.el, before
+;; use-package is loaded; `use-package-always-ensure' is gated on
+;; non-interactive sessions there.
 (require 'use-package)
-(setq use-package-always-ensure t)
 
 ;; Local modules live in `lisp/' and are loaded with `require'.
 (add-to-list 'load-path (expand-file-name
