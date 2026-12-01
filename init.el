@@ -27,9 +27,9 @@
 
 (setq-default indent-tabs-mode nil)
 
-(set-face-attribute 'default nil :family "Berkeley Mono" :height 140)
-(set-face-attribute 'fixed-pitch nil :family "Berkeley Mono" :height 140)
-(set-face-attribute 'variable-pitch nil :family "Berkeley Mono Variable" :height 140)
+(set-face-attribute 'default nil :family "Berkeley Mono" :height 160)
+(set-face-attribute 'fixed-pitch nil :family "Berkeley Mono" :height 160)
+(set-face-attribute 'variable-pitch nil :family "Berkeley Mono Variable" :height 160)
 
 ;; Local modules live in `modules/' and are loaded with `require'.
 (add-to-list 'load-path (expand-file-name
