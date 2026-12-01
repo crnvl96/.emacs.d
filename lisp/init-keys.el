@@ -29,6 +29,22 @@ passed through to `kill-line'."
   (kill-line arg))
 (global-set-key (kbd "C-k") #'kill-line-or-whole-line)
 
+;; mwim "Move Where I Mean": C-a / C-e cycle between indentation, code,
+;; and absolute line boundaries instead of always jumping to column 0 / EOL.
+;; Remapping the built-in commands means every mode picking up the default
+;; bindings (including isearch) gets the smarter behavior.
+(use-package mwim
+  :ensure t
+  :bind (([remap move-beginning-of-line] . mwim-beginning-of-line-or-code)
+         ([remap move-end-of-line] . mwim-end-of-line-or-code)))
+
+;; unfill: inverse of fill-paragraph. `unfill-toggle' joins a wrapped
+;; paragraph into one line, and pressing it again re-wraps it. Bound to M-Q;
+;; M-q remains the stock fill-paragraph.
+(use-package unfill
+  :ensure t
+  :bind ("M-Q" . unfill-toggle))
+
 (use-package which-key
   :ensure nil
   :custom

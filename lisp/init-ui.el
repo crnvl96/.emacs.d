@@ -37,5 +37,27 @@
            :scroll-bar-width 8
            :fringe-width 8)))
 
+;; colorful-mode: paint color literals (#rrggbb, rgb(), hsl(), color names,
+;; ...) in buffers with their actual colors — handy in configs and CSS.
+(use-package colorful-mode
+  :ensure t
+  :init
+  (global-colorful-mode 1))
+
+;; minions: collapse all minor-mode lighters in the mode line into a single
+;; menu (a small icon/word), keeping the mode line readable.
+(use-package minions
+  :ensure t
+  :init
+  (minions-mode 1))
+
+;; fancy-compilation: restyle compilation buffers (M-x compile, grep, etc.)
+;; with highlighted output, clickable file/line references and cleaner look.
+;; Only affects compilation buffers, not normal editing.
+(use-package fancy-compilation
+  :ensure t
+  :init
+  (fancy-compilation-mode 1))
+
 (provide 'init-ui)
 ;;; init-ui.el ends here
