@@ -5,12 +5,41 @@
   :demand t
   :hook (after-init . ghostel-status-indicator-mode)
   :config
-  (defun my/ghostel-send-C-k-and-kill ()
-    "Send `C-k' to ghostel and save the killed text into the kill-ring."
+  ;; Absolute line numbers are meaningless in a terminal grid (every row
+  ;; gets numbered) and shift the cell layout right by the number gutter.
+  ;; Only live `ghostel-mode' buffers opt out; finished compile buffers
+  ;; (`compilation-mode') keep theirs.  hl-line needs no such hook —
+  ;; ghostel itself suppresses it in these buffers.
+  (defun my/ghostel-disable-line-numbers ()
+    "Disable `display-line-numbers-mode' in the current ghostel buffer."
+    (display-line-numbers-mode -1))
+  (add-hook 'ghostel-mode-hook #'my/ghostel-disable-line-numbers)
+
+  ;; C-k, renderer-aware analog of `kill-line-or-whole-line': ghostel owns
+  ;; the buffer contents, so text is pushed to the kill-ring (via `kill-new',
+  ;; without activating the region, which would switch input mode) and the
+  ;; matching strokes go to the terminal instead of deleting buffer text.
+  ;; At end of line, clear the whole input line: C-a C-k is `beginning-of-line'
+  ;; + `kill-line' in both readline (bash) and zle (zsh, emacs keymap), so it
+  ;; behaves the same across shells.  No trailing newline is pushed, so
+  ;; yanking back can never execute a shell command by accident.
+  (defun my/ghostel-kill-line-or-whole-line ()
+    "Kill to end of line, or the whole line at end of line, in ghostel.
+Copies the text to the kill-ring and sends the matching control keys
+to the terminal; nothing is deleted from the buffer itself.
+Not at end of line: copy point to end of line, send C-k.
+At end of line: copy the whole line, send C-a C-k (clear the input line)."
     (interactive)
-    (kill-ring-save (point) (line-end-position))
-    (ghostel-send-key "k" "ctrl"))
-  (define-key ghostel-semi-char-mode-map (kbd "C-k") #'my/ghostel-send-C-k-and-kill)
+    (if (eolp)
+        (let ((beg (line-beginning-position))
+              (end (line-end-position)))
+          (unless (= beg end)
+            (kill-new (buffer-substring-no-properties beg end)))
+          (ghostel-send-key "a" "ctrl")
+          (ghostel-send-key "k" "ctrl"))
+      (kill-new (buffer-substring-no-properties (point) (line-end-position)))
+      (ghostel-send-key "k" "ctrl")))
+  (define-key ghostel-semi-char-mode-map (kbd "C-k") #'my/ghostel-kill-line-or-whole-line)
   (add-to-list 'ghostel-eval-cmds '("magit-status-setup-buffer" magit-status-setup-buffer)))
 
 ;; The extensions ship inside the `ghostel' package; there is no separate
