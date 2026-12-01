@@ -26,7 +26,8 @@
  use-package-minimum-reported-time (if init-file-debug 0 0.1)
  use-package-verbose init-file-debug
  use-package-always-ensure (not noninteractive)
- package-enable-at-startup nil  ; Let the init.el file handle this
+ ;; Let the init.el file handle this
+ package-enable-at-startup nil  
  package-quickstart-file (expand-file-name "package-quickstart.el" user-emacs-directory)
  package-archives '(("melpa"        . "https://melpa.org/packages/")
                     ("gnu"          . "https://elpa.gnu.org/packages/")
@@ -41,5 +42,4 @@
   (tool-bar-mode -1))
 (when (fboundp 'scroll-bar-mode)
   (scroll-bar-mode -1))
-
 ;;; early-init.el ends here

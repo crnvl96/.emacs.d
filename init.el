@@ -9,8 +9,9 @@
                          "modules"
                          (file-name-directory (or load-file-name user-init-file))))
 
-(require 'fonts)
 (require 'settings)
+(require 'fonts)
+(require 'ui)
 (require 'theme)
 (require 'path)
 (require 'keys)
