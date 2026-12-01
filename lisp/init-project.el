@@ -8,8 +8,6 @@
 ;; Keys live under C-c p (the "project" prefix), mirroring how C-c f is
 ;; our "find" prefix in init-finder.el.
 
-(require 'cl-lib)
-
 (use-package project
   :ensure nil                      ; built in to Emacs, not a package to install
   :custom
@@ -27,56 +25,22 @@
          ("C-c p d" . project-dired)
          ("C-c p c" . project-compile)))
 
-;; --- Make `project-find-file' use fd instead of find(1) --------------
-;; `project.el' computes the file list via the generic function
-;; `project-files'; the source comment in project.el explicitly names
-;; it as the method to optimize. We specialize it for the VC backend
-;; (what `project-current' returns in a git repo) to shell out to `fd',
-;; which is much faster and respects .gitignore/.fdignore out of the box.
-;; The default find-based implementation remains as a fallback when fd is
-;; missing or a directory is remote (our call-process can't run fd over
-;; TRAMP).
-(defun my/project-fd-files (dir)
-  "Return the sorted list of absolute file paths under DIR, using fd.
-fd ignores hidden files unless asked otherwise, so pass --hidden; and
-pass --print0 so filenames with spaces/newlines survive intact."
-  (let ((output (with-temp-buffer
-                  (let ((status (call-process "fd" nil t nil
-                                               "--type" "f"
-                                               "--hidden"
-                                               "--color=never"
-                                               "--print0"
-                                               "."            ; match everything
-                                               (directory-file-name dir))))
-                    (unless (zerop status)
-                      (error "fd failed in %s (exit %s): %s"
-                             dir status (buffer-string)))
-                    (buffer-string)))))
-    (sort (split-string output "\0" t) #'string<)))
-
-;; `project-files' is autoloaded along with the rest of project.el;
-;; if we specialize it before project.el is actually loaded, our method
-;; is silently lost when project.el gets defined later. Defer both method
-;; and alias until project.el is loaded, whenever that happens.
-(with-eval-after-load 'project
-  (cl-defmethod project-files ((project (head vc)) &optional dirs)
-    (let ((dirs (or dirs (list (project-root project)))))
-      (if (and (executable-find "fd")
-               (not (seq-some #'file-remote-p dirs)))
-          (mapcan #'my/project-fd-files dirs)
-        ;; fd unavailable or remote dir: fall back to the built-in
-        ;; find-based implementation.
-        (cl-call-next-method))))
-  (when (executable-find "rg")
-    (defalias 'project-find-regexp #'rg-project)))
+;; We deliberately do not specialize `project-files': stock project.el
+;; lists files itself and works everywhere — machines without fd(1), and
+;; remote (TRAMP) projects — with no fd/find dispatch to get wrong. This
+;; mirrors d12frosted's setup, which keeps project.el stock and only
+;; swaps the regexp search for ripgrep below.
 
 ;; `rg': Emacs frontend to ripgrep (the `rg' binary). We only need its
 ;; project integration (`rg-project'); if the `rg' binary is missing we
 ;; keep the default grep-based `project-find-regexp' instead. The alias
-;; itself is set in `with-eval-after-load' above because project.el may
-;; not be loaded yet at this point.
+;; is set in `:init' (not `with-eval-after-load') so it is in place no
+;; matter which order project.el and rg end up loading.
 (use-package rg
-  :commands (rg-project))
+  :commands (rg-project)
+  :init
+  (when (executable-find "rg")
+    (defalias 'project-find-regexp #'rg-project)))
 
 (provide 'init-project)
 ;;; init-project.el ends here
