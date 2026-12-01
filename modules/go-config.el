@@ -1,6 +1,7 @@
 ;;; go-config.el --- Go support (go-ts-mode) -*- lexical-binding: t; -*-
 
-(setopt treesit-enabled-modes '(go-ts-mode go-mod-ts-mode go-work-ts-mode))
+;; All *-ts-mode variants (including go-ts-mode) are enabled globally via
+;; `treesit-enabled-modes' in init-treesit.el. Nothing Go-specific yet.
 
 (provide 'go-config)
 ;;; go-config.el ends here
