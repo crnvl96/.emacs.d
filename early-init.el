@@ -22,6 +22,8 @@
   (make-directory user-emacs-directory t))
 
 (setq
+ ;; No ~ backups; git covers the dotfiles repo
+ make-backup-files nil
  use-package-expand-minimally t
  use-package-minimum-reported-time (if init-file-debug 0 0.1)
  use-package-verbose init-file-debug
