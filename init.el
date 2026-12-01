@@ -19,6 +19,7 @@
 (require 'minibuffer-config)
 (require 'finder-config)
 (require 'navigation)
+(require 'dired-config)
 (require 'undo)
 (require 'go-config)
 (require 'git)
