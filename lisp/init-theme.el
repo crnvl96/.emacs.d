@@ -6,7 +6,7 @@
   (ef-themes-take-over-modus-themes-mode 1)
   (setq modus-themes-mixed-fonts t)
   (setq modus-themes-italic-constructs t)
-  (modus-themes-load-theme 'ef-dark))
+  (modus-themes-load-theme 'ef-owl))
 
 (provide 'init-theme)
 ;;; init-theme.el ends here
