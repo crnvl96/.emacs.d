@@ -59,5 +59,36 @@
   :init
   (fancy-compilation-mode 1))
 
+;; indent-bars: faint vertical guide lines at each indentation level in
+;; code buffers, with the current depth highlighted. Tree-sitter aware
+;; (uses the parser instead of guessing from whitespace) where available;
+;; --no-descend-string keeps bars out of string literals.
+(use-package indent-bars
+  :ensure t
+  :hook (prog-mode . indent-bars-mode)
+  :init
+  (setq indent-bars-treesit-support t
+        indent-bars-no-descend-string t
+        indent-bars-width-frac 0.15
+        indent-bars-pad-frac 0.2
+        indent-bars-color '(highlight :face-bg t :blend 0.25)
+        indent-bars-highlight-current-depth '(:blend 0.4)))
+
+;; --- Display/interaction polish ------------------------------------------
+;; Never pop OS-native dialogs or file choosers; use the minibuffer instead,
+;; so the UI stays keyboard-driven and portable.
+(setq use-file-dialog nil
+      use-dialog-box nil)
+;; Only draw the cursor in the focused window.
+(setq cursor-in-non-selected-windows nil)
+;; Resize frames/windows by pixels instead of whole character cells —
+;; looks smoother and plays nicer with window managers.
+(setq window-resize-pixelwise t
+      frame-resize-pixelwise t)
+;; Let ephemeral buffers (*Help*, *Completions*, …) shrink to fit their
+;; content instead of taking a full window.
+(temp-buffer-resize-mode 1)
+(setq temp-buffer-max-height 8)
+
 (provide 'init-ui)
 ;;; init-ui.el ends here
