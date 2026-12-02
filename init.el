@@ -13,7 +13,7 @@
 ;; var/, and `package-enable-at-startup' was set to nil so step 1 happens
 ;; here, under our control, rather than automatically before init.el.
 
-;; Step 1: activate all installed packages (adds them to `load-path' and
+;; Activate all installed packages (adds them to `load-path' and
 ;; loads their autoload definitions). Required because early-init.el
 ;; disabled the automatic startup activation.
 (package-initialize)
@@ -23,7 +23,7 @@
 ;; variables that are already set, so those values win.
 (require 'use-package)
 
-;; Step 2: add lisp/ to `load-path', the list of directories Emacs searches
+;; Add lisp/ to `load-path', the list of directories Emacs searches
 ;; when resolving (require 'foo). Derived from `load-file-name' (the path
 ;; this file was loaded from) so the config works no matter where the repo
 ;; is checked out; `user-init-file' is the fallback for indirect loading.
@@ -31,7 +31,7 @@
                          "lisp"
                          (file-name-directory (or load-file-name user-init-file))))
 
-;; Step 3: load the modules. Each file in lisp/ ends with (provide 'init-x),
+;; Load the modules. Each file in lisp/ ends with (provide 'init-x),
 ;; and `require' loads each exactly once (erroring loudly if missing).
 ;; Order is roughly: foundations first (settings, fonts, UI, theme), then
 ;; supporting features (paths, keys), then the rest.
@@ -50,14 +50,13 @@
 (require 'init-dired)
 (require 'init-undo)
 (require 'init-treesit)
-(require 'init-eglot)
 (require 'init-git)
 (require 'init-help)
 (require 'init-server)
 (require 'init-term)
 (require 'init-markdown)
 
-;; Step 4: `custom-file' is where Customize (M-x customize) and safe local
+;; `custom-file' is where Customize (M-x customize) and safe local
 ;; variables from .dir-locals.el write their changes. We redirect it into
 ;; var/ (it defaults to the init file itself, which we never want). Loaded
 ;; last so these saved settings override the module defaults above.
