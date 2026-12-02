@@ -90,7 +90,7 @@
 (add-to-list 'default-frame-alist '(vertical-scroll-bars . nil))
 (add-to-list 'default-frame-alist '(horizontal-scroll-bars . nil))
 (add-to-list 'default-frame-alist '(internal-border-width . 18))  ; padding between frame edge and text
-(add-to-list 'default-frame-alist '(child-frame-border-width . 2))  ; border on popup/child frames (e.g. corfu, posframe)
+(add-to-list 'default-frame-alist '(child-frame-border-width . 2))  ; border on popup/child frames (e.g. posframe)
 ;; `undecorated-round' is only meaningful on macOS builds (rounded window
 ;; corners); elsewhere it's ignored, so only set it there.
 (when (eq system-type 'darwin)
