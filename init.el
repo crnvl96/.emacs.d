@@ -34,13 +34,14 @@
 ;; Load the modules. Each file in lisp/ ends with (provide 'init-x),
 ;; and `require' loads each exactly once (erroring loudly if missing).
 ;; Order is roughly: foundations first (settings, fonts, UI, theme), then
-;; supporting features (paths, keys), then the rest.
+;; supporting features (paths, keys, evil), then the rest.
 (require 'init-settings)
 (require 'init-fonts)
 (require 'init-ui)
 (require 'init-theme)
 (require 'init-path)
 (require 'init-keys)
+(require 'init-evil)
 (require 'init-orderless)
 (require 'init-minibuffer)
 (require 'init-finder)
