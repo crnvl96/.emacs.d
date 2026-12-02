@@ -15,13 +15,18 @@
 ;;
 ;; A handful of variables are "frozen at dump time" — their values were
 ;; captured when this Emacs binary was built and would keep pointing at the
-;; old directory forever — so they must be re-pointed explicitly. Everything
-;; else (e.g. `recentf-save-file') resolves lazily from
+;; old directory forever — so they must be re-pointed explicitly. This was
+;; verified by probing defaults with `user-emacs-directory' temporarily
+;; redirected: `package-gnupghome-dir' is derived from `package-user-dir' at
+;; dump time, so re-pointing only `package-user-dir' is not enough. Note
+;; `native-comp-eln-load-path' is handled separately below.
+;; Everything else (e.g. `recentf-save-file') resolves lazily from
 ;; `user-emacs-directory' and follows the redirect.
 (let ((old-user-emacs-directory user-emacs-directory))
   (setq user-emacs-directory (expand-file-name "var/" old-user-emacs-directory))
   ;; Re-point the frozen variables into var/.
   (setq package-user-dir (expand-file-name "elpa/" user-emacs-directory)           ; where packages are installed
+        package-gnupghome-dir (expand-file-name "elpa/gnupg" user-emacs-directory)  ; signature keyring; frozen at dump time (derived from package-user-dir), so it needs its own pin
         package-quickstart-file (expand-file-name "package-quickstart.el" user-emacs-directory)  ; precomputed package autoloads
         auto-save-list-file-prefix (expand-file-name "auto-save-list/.saves-" user-emacs-directory)
         abbrev-file-name (expand-file-name "abbrev_defs" user-emacs-directory))
