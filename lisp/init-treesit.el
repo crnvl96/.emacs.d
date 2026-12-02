@@ -16,6 +16,7 @@
   ;; (15 for Emacs 31).
   (setq treesit-language-source-alist
         '((go "https://github.com/tree-sitter/tree-sitter-go" "v0.25.0")
+          (rust "https://github.com/tree-sitter/tree-sitter-rust" "v0.24.2")
           (typescript "https://github.com/tree-sitter/tree-sitter-typescript" "v0.23.2" "typescript/src")
           (tsx "https://github.com/tree-sitter/tree-sitter-typescript" "v0.23.2" "tsx/src"))))
 
