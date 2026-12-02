@@ -55,6 +55,7 @@
 (require 'init-help)
 (require 'init-server)
 (require 'init-term)
+(require 'init-markdown)
 
 ;; Step 4: `custom-file' is where Customize (M-x customize) and safe local
 ;; variables from .dir-locals.el write their changes. We redirect it into

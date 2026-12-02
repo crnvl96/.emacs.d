@@ -38,8 +38,6 @@
 ;; TAB reindents instead of inserting a tab character when point is inside
 ;; indentation.
 (setq-default tab-always-indent t)
-;; Wrap lines at word boundaries rather than mid-word in continuation lines.
-(setq-default word-wrap t)
 ;; Uniquify buffer names for duplicate file names: "init.el<conf>" instead
 ;; of "init.el<2>"; refresh names when buffers are killed; leave *buffers* alone.
 (require 'uniquify)
@@ -67,8 +65,15 @@
 
 ;; Do not break long lines onto the next screen line; truncate them at
 ;; the window edge instead.  Scroll horizontally with `C-x <' / `C-x >',
-;; or per buffer with `M-x toggle-truncate-lines'.
+;; or per buffer with `M-x toggle-truncate-lines'.  Markdown buffers are
+;; the exception: they soft-wrap via `visual-line-mode' (see
+;; lisp/init-markdown.el), which overrides this buffer-locally.
 (setq-default truncate-lines t)
+;; Auto Fill mode (hard line breaks inserted while typing past
+;; `fill-column') stays off -- that is Emacs' built-in default, made
+;; explicit here.  Wrapping in prose is done visually (visual-line-mode);
+;; the buffer text is never rewritten with newlines behind our back.
+(setq-default auto-fill-function nil)
 
 ;; Absolute line numbers in every non-minibuffer buffer.
 (setq display-line-numbers-type 'absolute)
