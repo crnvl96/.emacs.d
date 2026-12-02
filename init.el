@@ -50,6 +50,7 @@
 (require 'init-dired)
 (require 'init-undo)
 (require 'init-treesit)
+(require 'init-eglot)
 (require 'init-git)
 (require 'init-help)
 (require 'init-server)
