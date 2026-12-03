@@ -42,6 +42,7 @@
 (require 'init-path)
 (require 'init-keys)
 ;; (require 'init-evil)
+(require 'init-devil)
 (require 'init-orderless)
 (require 'init-minibuffer)
 (require 'init-finder)
