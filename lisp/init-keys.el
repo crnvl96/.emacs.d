@@ -5,14 +5,26 @@
   (setq mac-command-modifier 'control))
 
 (defun scroll-up-half-screen ()
-  "Scroll up (toward the end of the buffer) by half the window height."
+  "Scroll up (toward the end of the buffer) by half the window height.
+Re-center point afterwards.  Near the end of the buffer the scroll
+itself is a no-op (it signals `end-of-buffer'); still recenter so point
+stays centered -- Emacs can show blank lines past the end of the buffer."
   (interactive)
-  (scroll-up-command (/ (window-body-height) 2)))
+  (condition-case nil
+      (scroll-up-command (/ (window-body-height) 2))
+    (end-of-buffer nil))
+  (recenter))
 
 (defun scroll-down-half-screen ()
-  "Scroll down (toward the beginning of the buffer) by half the window height."
+  "Scroll down (toward the beginning of the buffer) by half the window height.
+Re-center point afterwards.  Near the beginning of the buffer the scroll
+itself is a no-op (it signals `beginning-of-buffer'); still recenter so
+point is positioned as close to the middle as possible."
   (interactive)
-  (scroll-down-command (/ (window-body-height) 2)))
+  (condition-case nil
+      (scroll-down-command (/ (window-body-height) 2))
+    (beginning-of-buffer nil))
+  (recenter))
 
 (global-set-key (kbd "C-v") #'scroll-up-half-screen)
 (global-set-key (kbd "M-v") #'scroll-down-half-screen)

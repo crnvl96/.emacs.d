@@ -57,6 +57,17 @@
 ;; --- "y"/"n" instead of "yes"/"no" ------------------------------------
 (fset #'yes-or-no-p #'y-or-n-p)
 
+;; --- Scrolling ----------------------------------------------------------
+;; Vertical scrolloff: keep at least this many screen lines between point
+;; and the top/bottom window edge, scrolling the window instead of letting
+;; point get stranded at the edge.  Pairs with the C-v / M-v commands in
+;; init-keys.el, which recenter point after scrolling.
+;; `maximum-scroll-margin' caps `scroll-margin' at a fraction of the window
+;; height (default 0.25); raise it so the margin also applies on short
+;; windows and can grow up to half the window if ever raised further.
+(setq scroll-margin 8
+      maximum-scroll-margin 0.5)
+
 ;; --- Editing helpers ---------------------------------------------------
 ;; Auto-insert matching brackets/quotes. `electric-indent-mode' is already
 ;; enabled by default since Emacs 24.4; we just make sure both are on.
